@@ -24,6 +24,10 @@ menu:
       name: 心流
       url: /flows/
       weight: 1
+    - identifier: projects
+      name: 项目
+      url: /projects/
+      weight: 7
     - identifier: links
       name: 推荐
       url: /links/

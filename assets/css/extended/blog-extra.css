@@ -662,6 +662,48 @@ figure figcaption h4 {
   color: var(--secondary);
 }
 
+/* ── 20b. 项目页 + 文章底部相关项目 ── */
+.project-stack {
+  margin: 0.25em 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75em;
+  color: var(--secondary);
+}
+.project-links {
+  margin: 0.45em 0 0;
+  font-size: 0.85em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.1em;
+}
+.project-links a,
+.related-projects a {
+  color: #2563EB;
+}
+[data-theme="dark"] .project-links a,
+[data-theme="dark"] .related-projects a {
+  color: #60A5FA;
+}
+.related-projects {
+  margin: 2em 0 0;
+  padding: 0.9em 1.1em;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  font-size: 0.9em;
+}
+.related-projects-title {
+  font-weight: 700;
+  margin-bottom: 0.3em;
+}
+.related-projects p {
+  margin: 0.2em 0;
+}
+.related-projects span {
+  margin-left: 0.6em;
+  font-size: 0.85em;
+  color: var(--secondary);
+}
+
 /* ══════════════════════════════════════════════════════════
    21. 首页 — 杂志式层次
    手绘图是主角；一张大卡做唯一视觉焦点，其余全部安静。

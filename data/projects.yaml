@@ -1,0 +1,47 @@
+# 项目清单：项目页（/projects/）和文章底部的「相关项目」都从这里读
+# name 名字 / repo 仓库地址（私有仓库不写）/ demo 在线地址（可选）
+# stack 技术栈一句话 / note 它解决什么问题（写具体）/ posts 写过它的文章目录名（可选）
+# 只放公开的自研仓库。私有仓库只放名字和文章，不写 repo。
+
+- group: 开源项目
+  desc: 我自己写的、公开在 GitHub 上的东西
+  items:
+    - name: animated-lesson
+      repo: https://github.com/cheers666-max/animated-lesson
+      stack: Node 22 + 系统 Chrome · canvas2d / three · 零 npm 依赖
+      note: 动画讲解课件引擎。核心约束是 `render(t)` 必须是纯函数，场景里禁用 `Date.now()` 和 `Math.random()`。换来的是课件能拖、同一帧渲染两次逐字节相同、能逐帧导出成视频，再用一组门禁检查每一幕的论证链完不完整。
+
+    - name: deer-flow-protocol-analysis
+      repo: https://github.com/cheers666-max/deer-flow-protocol-analysis
+      stack: 文档
+      note: 拆 DeerFlow 的 System Prompt 架构、Tools 定义和动态上下文注入，对照 OpenAI Chat Completions / Responses 两代协议讲，最后算 token 开销怎么省。跟 Agent 系列是同一条线。
+
+    - name: genspark-ppt-demo
+      repo: https://github.com/cheers666-max/genspark-ppt-demo
+      demo: https://cheers666-max.github.io/genspark-ppt-demo/
+      stack: JavaScript · 前后端 + 31 个工具
+      note: 照着 Genspark AI Slides 的流程做的一版 PPT 生成 demo，五阶段 Guide Mode、目录页、修复循环和端到端可视化都有。是我主业（让模型生成 PPT）的一次完整走查。
+
+    - name: pi-kegel
+      repo: https://github.com/cheers666-max/pi-kegel
+      stack: TypeScript · pi 扩展
+      note: 等 AI 写代码的空档拿来练凯格尔。agent 一开始干活，编辑器上方就开一朵盲文点阵画的花，收缩 10 秒、放松 10 秒，结束后问感受、记日志。设计目标是启动成本为零。
+
+- group: 写过的系统
+  desc: 博客里系统写过、但仓库是私有的。代码不公开，思路都在文章里
+  items:
+    - name: Obsidian Learning OS
+      stack: Obsidian + Markdown + Git + AI Agent
+      note: 把一次学习会话拆成目标、诊断、教学、小测、沉淀、复习，过程留在 Vault 里，多台设备之间用 Git 同步。
+      posts:
+        - obsidian-ai-learning-system
+        - obsidian-learning-os-setup
+        - learning-os-handbook
+        - learning-os-architecture
+        - obsidian-learning-os-multi-device
+
+    - name: skills 单一真身
+      stack: 软链 + Git
+      note: 200 多个 skill 只放 `~/.skills` 一份，Claude Code、Codex 等各家 agent 的目录全部软链过去，再也不用手动同步。
+      posts:
+        - skills-single-source-symlink

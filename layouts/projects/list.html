@@ -1,0 +1,42 @@
+{{- define "main" }}
+<div class="page-shell">
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{- end }}
+</header>
+
+{{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{- end }}
+
+{{- range hugo.Data.projects }}
+{{- if .items }}
+<section class="link-group">
+  <h2 class="block-title">{{ .group }}</h2>
+  {{- with .desc }}<p class="link-group-desc">{{ . }}</p>{{- end }}
+  <ul class="link-list">
+    {{- range .items }}
+    <li class="link-item">
+      {{- if .repo }}
+      <a class="link-name" href="{{ .repo }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+      <span class="link-host">{{ strings.TrimPrefix "/" (urls.Parse .repo).Path }}</span>
+      {{- else }}
+      <span class="link-name">{{ .name }}</span>
+      <span class="link-host">私有仓库</span>
+      {{- end }}
+      {{- with .stack }}<p class="project-stack">{{ . }}</p>{{- end }}
+      <p class="link-note">{{ .note | markdownify }}</p>
+      {{- if or .demo .posts }}
+      <p class="project-links">
+        {{- with .demo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">在线演示 ↗</a>{{- end }}
+        {{- range .posts }}
+        {{- with site.GetPage (printf "/posts/%s" .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{- end }}
+        {{- end }}
+      </p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+</div>
+{{- end }}

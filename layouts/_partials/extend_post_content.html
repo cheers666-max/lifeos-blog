@@ -1,0 +1,16 @@
+{{- /* 文章底部「相关项目」：data/projects.yaml 里 posts 列了这篇的项目 */ -}}
+{{- $slug := path.Base .File.Dir -}}
+{{- $hits := slice -}}
+{{- range hugo.Data.projects }}{{ range .items }}{{ if in .posts $slug }}{{ $hits = $hits | append . }}{{ end }}{{ end }}{{ end -}}
+{{- with $hits }}
+<aside class="related-projects">
+  <div class="related-projects-title">相关项目</div>
+  {{- range . }}
+  <p>
+    {{- if .repo }}<a href="{{ .repo }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+    {{- else }}<a href="{{ "projects/" | relURL }}">{{ .name }}</a>{{ end }}
+    <span>{{ .stack }}</span>
+  </p>
+  {{- end }}
+</aside>
+{{- end }}

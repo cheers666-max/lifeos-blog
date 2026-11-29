@@ -30,4 +30,4 @@ LifeOS 这个名字不只是博客名。我在拿一堆 AI Agent 加上 Notion �
 
 ## 找我
 
-[GitHub](https://github.com/cheers666-max) · [RSS](/index.xml)
+[GitHub](https://github.com/cheers666-max) · [项目](../projects/) · [RSS](/index.xml)
