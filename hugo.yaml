@@ -1,5 +1,6 @@
-baseURL: "http://35.208.201.12/"
-locale: "zh-cn"
+baseURL: "https://cheers666-max.github.io/lifeos-blog/"
+languageCode: "zh-cn"                # <html lang> 输出值
+defaultContentLanguage: "zh"         # 必须 zh（不是 zh-cn）：Hugo 的 i18n 表与日期本地化按语言标签精确匹配，zh-cn 会落到默认表，月份/长日期退回英文
 title: "LifeOS"
 theme: "PaperMod"
 
@@ -18,7 +19,7 @@ minify:
   minifyOutput: true
 
 # Menu
-# 导航只放 4 个主入口 + 搜索图标；归档 / 标签 / 推荐在页脚（layouts/_partials/footer.html）
+# 导航放 5 个主入口 + 搜索图标（探索 = 远端门户的领域页，09-27 那版合进来的）；归档 / 标签 / 推荐在页脚（layouts/_partials/footer.html）
 # 心流有第一条内容后，把下面注释掉的那项打开
 menu:
   main:
@@ -34,6 +35,10 @@ menu:
       name: 项目
       url: /projects/
       weight: 3
+    - identifier: explore
+      name: 探索
+      url: /explore/
+      weight: 4
     # - identifier: flows
     #   name: 心流
     #   url: /flows/

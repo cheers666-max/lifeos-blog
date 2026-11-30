@@ -19,6 +19,15 @@
   --marker: rgba(255, 200, 70, 0.55);
   --marker-soft: rgba(255, 200, 70, 0.32);
   --font-hand: 'LXGW WenKai Screen', 'Kaiti SC', 'STKaiti', serif;
+  /* 门户组件（.os-*）和文章页样式用的 token，全部映射到手绘版的陶土橙 / 纸色 */
+  --os-accent: var(--accent);
+  --os-accent-soft: var(--accent-soft);
+  --os-soft: var(--code-bg);
+  --os-line: var(--border);
+  --os-warm: var(--accent);
+  --os-warm-bg: var(--accent-soft);
+  --os-warm-bg-hover: rgba(176, 75, 28, 0.18);
+  --os-shadow: 0 12px 28px -20px rgba(60, 40, 20, 0.45);
 }
 :root[data-theme="dark"] {
   --theme: #1D1B18;
@@ -34,6 +43,8 @@
   --accent-soft: rgba(240, 135, 79, 0.14);
   --marker: rgba(240, 170, 60, 0.32);
   --marker-soft: rgba(240, 170, 60, 0.2);
+  --os-warm-bg-hover: rgba(240, 135, 79, 0.26);
+  --os-shadow: 0 12px 28px -20px rgba(0, 0, 0, 0.6);
 }
 
 body { background-color: var(--theme); }

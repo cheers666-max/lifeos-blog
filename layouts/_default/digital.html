@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $archive := site.Data.digital.archive }}
+<div class="os-home os-digital">
+  <header class="os-digital-intro">
+    <div><p class="os-eyebrow">DIGITAL LIFE</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div>
+    <a class="os-text-link" href="{{ (site.GetPage "/guides/digital-life").RelPermalink }}">数字生活手册 ↗</a>
+  </header>
+  <section class="os-archive-panel" aria-labelledby="archive-title">
+    <div class="os-archive-toolbar"><div><h2 id="archive-title">AI Native 资源分享社</h2><p>频道里的分享，都在这里。</p></div><div class="os-archive-actions"><a href="{{ $archive.channel }}" target="_blank" rel="noopener noreferrer">Telegram 频道 ↗</a><a href="{{ $archive.url }}" target="_blank" rel="noopener noreferrer">在新窗口打开 ↗</a></div></div>
+    <iframe class="os-archive-frame" src="{{ $archive.url }}/" title="AI Native 资源分享社：搜索与浏览 Telegram 频道归档" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" allowfullscreen></iframe>
+    <p class="os-archive-help">如果内容未显示，<a href="{{ $archive.url }}" target="_blank" rel="noopener noreferrer">直接打开资源分享社 ↗</a></p>
+  </section>
+  <section class="os-section" id="reading" aria-labelledby="reading-title">
+    <div class="os-section-head"><div><p class="os-eyebrow">FROM MY NOTEBOOK</p><h2 id="reading-title">把发现用起来</h2></div><a href="{{ "archives/" | relURL }}">全部文章 ↗</a></div>
+    <p class="os-digital-description">从站内实践记录开始，把发现变成可以使用的方法。</p>
+    <div class="os-routes">{{ range site.Data.digital.reading }}{{ $page := site.GetPage .path }}<a class="os-route" href="{{ $page.RelPermalink }}"><span class="os-eyebrow">{{ .label }}</span><h3>{{ $page.Title }}</h3><p>{{ .note }}</p><small>阅读实践记录 ↗</small></a>{{ end }}</div>
+  </section>
+  <section class="os-section" id="practice" aria-labelledby="practice-title">
+    <div class="os-section-head"><div><p class="os-eyebrow">MAKE IT PART OF YOUR DAY</p><h2 id="practice-title">工具与实践</h2></div></div>
+    <div class="os-routes">
+      <a class="os-route" href="{{ (site.GetPage "/guides/digital-life").RelPermalink }}"><span class="os-eyebrow">GUIDE</span><h3>数字生活入门手册</h3><p>整理任务入口、设备分工与信息去处，从一次完整行动开始。</p><small>阅读手册 ↗</small></a>
+      <a class="os-route" href="{{ (site.GetPage "/projects/task-center").RelPermalink }}"><span class="os-eyebrow">WORKFLOW</span><h3>任务中心</h3><p>用开始、结束、完成与统计四个动作，组织一次专注。</p><small>查看实现情况与限制 ↗</small></a>
+      <a class="os-route" href="{{ (site.GetPage "/projects/learning-os").RelPermalink }}"><span class="os-eyebrow">LEARNING</span><h3>Learning OS</h3><p>让 AI 参与诊断、练习和反馈，把每次学习留下来。</p><small>查看学习系统 ↗</small></a>
+    </div>
+  </section>
+</div>
+{{ end }}

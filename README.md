@@ -1,58 +1,33 @@
-# LifeOS Blog
+# LifeOS · 学习、工作与数字生活
 
-个人博客 — 记录技术、思考、阅读和生活的数字花园。
+公开站点：https://cheers666-max.github.io/lifeos-blog/
 
-🌐 **访问**: [http://35.208.201.12/](http://35.208.201.12/)（域名绑定中）
+Hugo + PaperMod。推送 main 后由 GitHub Actions 构建并发布到 GitHub Pages。
 
-## 技术栈
+## 本地预览与检查
 
-- **生成器**: [Hugo](https://gohugo.io/) (v0.163+)
-- **主题**: [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
-- **部署**: GCP e2-micro + Caddy
-- **部署方式**: `git push` 自动部署（post-receive hook）
-
-## 写作流程
-
-```bash
-# 1. 新建文章
-hugo new content posts/my-post.md
-
-# 2. 编辑 + 本地预览
-hugo server -D
-
-# 3. 发布（推送即部署）
-git add -A && git commit -m "post: xxx"
-git push origin main       # 归档到 GitHub
-git push blog-server main  # 部署到服务器
+```sh
+git submodule update --init --recursive
+hugo server
+hugo --destination /tmp/lifeos-build
+python3 scripts/check-portal.py /tmp/lifeos-build
 ```
 
-或直接对 Claude 说：**"帮我写一篇关于 XX 的博客"**
+首页由 layouts/index.html 构建，领域入口定义在 data/lifeos.json。文章继续存放在 content/posts，保持原 URL。新内容入口为 content/start、content/explore、content/guides、content/projects。
 
-## 目录结构
+公开内容只收录经过编辑的文章与方法，不自动镜像私人 Notion 数据。项目页区分规划、试用与验证状态。
 
-```
-lifeos_blog/
-├── hugo.yaml              # 站点配置
-├── content/
-│   ├── posts/             # 📝 博客文章
-│   ├── about/             # 🙋 关于我
-│   ├── reference/         # 📚 参考与资源
-│   ├── search/            # 🔍 搜索页
-│   └── archives.md        # 📦 归档
-├── themes/PaperMod/       # 主题 (submodule)
-├── deploy/                # 部署脚本
-└── .claude/skills/        # Claude Code 技能
-```
+## 2026-09-27 改版
 
-## 栏目
+新增门户首页、三条入门路线、六个主题领域、数字生活手册、三个项目说明。保留现有文章、系列、搜索、归档、推荐及 RSS。桌面与手机布局已编写；本轮浏览器控制超时，尚未完成视觉验收。
 
-| 分类 | 内容 |
-|------|------|
-| 技术 | 软件架构、工程实践、工具链 |
-| 思考 | 产品理念、认知升级、决策框架 |
-| 阅读 | 读书笔记、思维模型提炼 |
-| 生活 | 日常观察、周报、实验记录 |
+历史 publish.sh 和 deploy/ 为旧服务器部署方式，当前 GitHub Pages 发布不调用它们。
 
-## 参考灵感
 
-见 [/reference/inspiring-blogs/](http://35.208.201.12/reference/inspiring-blogs/) — 整理了一批值得学习的优秀个人博客。
+## 数字生活：嵌入已有资源分享社
+
+`/explore/digital/` 通过 iframe 直接嵌入 `https://share.cokelink.com/`，复用原项目的界面、搜索、归档与内容维护。LifeOS 不再存储、选编或复制归档条目；`data/digital.json` 仅保留原站、频道地址和站内实践文章入口。
+
+原入门手册仍位于 `/guides/digital-life/`。嵌入区提供新窗口打开入口，方便独立浏览或在嵌入加载失败时使用。
+
+2026-09-27 检查：原站返回 HTTP 200，无 X-Frame-Options 或 CSP frame-ancestors 限制。若原站后续添加嵌入限制，应在原项目中明确允许 LifeOS 的来源。原站主题和内部导航由原项目管理。
