@@ -66,6 +66,8 @@ params:
   description: "先建直觉、再上公式、最后算给你看 —— 大模型对齐算法、Claude Code 内部机制与 Obsidian 学习系统的深度笔记"
   keywords: [DPO, IPO, GRPO, RLHF, 偏好优化, 大模型对齐, Claude Code, Agent, Harness, Obsidian, 学习系统]
   author: "Ajing"
+  # 没有封面的页面（含首页）分享时用这张；有封面的文章用自己的封面
+  images: ["images/og-default.jpg"]
 
   # Default theme: auto (system), dark, light
   defaultTheme: auto

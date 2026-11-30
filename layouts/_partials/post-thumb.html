@@ -7,7 +7,7 @@
   {{- with ($p.Resources.ByType "image").GetMatch (printf "*%s*" .) -}}{{ $img = . }}{{- end -}}
 {{- end -}}
 {{- if $img -}}
-  {{- $t := $img.Fill (printf "%s Center" $size) -}}
+  {{- $t := $img.Fill (printf "%s Center webp" $size) -}}
   <img src="{{ $t.RelPermalink }}" alt="" loading="lazy" width="{{ $t.Width }}" height="{{ $t.Height }}">
 {{- else -}}
   {{- $clean := replaceRE `^[\s《「“"#\p{P}\d]+` "" ($p.Title | plainify) -}}

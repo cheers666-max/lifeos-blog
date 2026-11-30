@@ -3,6 +3,9 @@
 {{- $cfg := site.Params.homeBento }}
 {{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- $byDate := $posts.ByDate.Reverse }}
+{{- $paginator := .Paginate (after 1 $byDate) }}
+{{- /* Hero / 便当格 / 心流只在第 1 页出现，翻页后直接是文章列表 */ -}}
+{{- if eq $paginator.PageNumber 1 }}
 
 {{- /* ── Hero：左边一句话 + 短介绍，右边手绘主视觉 ── */ -}}
 {{- with site.Params.homeInfoParams }}
@@ -18,7 +21,7 @@
     </div>
   </div>
   {{- with $heroImg }}
-  {{- $f := .Fit "760x560" }}
+  {{- $f := .Fit "760x560 webp" }}
   <figure class="hero-figure">
     <img src="{{ $f.RelPermalink }}" alt="{{ $cfg.heroAlt }}" width="{{ $f.Width }}" height="{{ $f.Height }}" loading="eager">
   </figure>
@@ -111,9 +114,9 @@
 </section>
 {{- end }}
 {{- end }}
+{{- end }}
 
 {{- /* ── 文章列表：最新那篇已在格子里，这里从第二篇开始 ── */ -}}
-{{- $paginator := .Paginate (after 1 $byDate) }}
 <section class="posts-block">
   <h2 class="block-title">更多文章</h2>
   <ul class="post-rows">
