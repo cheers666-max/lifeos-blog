@@ -50,7 +50,6 @@ body { background-color: var(--theme); }
 .bento-title,
 .entry-header h2,
 .series-card-head h3,
-.lead-name,
 .archive-year-header {
   font-family: var(--font-hand);
   font-weight: 400;
@@ -72,8 +71,6 @@ body { background-color: var(--theme); }
 .post-content a:hover { text-decoration-color: var(--accent); }
 ::selection { background: var(--marker); }
 .link-name:hover,
-.rest-name:hover,
-.rest-entry a:hover,
 .pagination a:hover,
 .post-row:hover .row-title,
 [data-theme="dark"] .post-row:hover .row-title,
@@ -112,12 +109,10 @@ body { background-color: var(--theme); }
 
 /* ── 卡片、代码、引用跟着纸色走 ── */
 .post-entry,
-.lead-figure,
 .row-thumb { background: var(--entry); }
 blockquote { border-left-color: var(--accent); }
 
 /* 暗色下手绘白底线稿垫暖浅色，避免刺眼 */
-[data-theme="dark"] .lead-figure,
 [data-theme="dark"] .row-thumb:not(.is-empty),
 [data-theme="dark"] .bento-cover,
 [data-theme="dark"] .hero-figure { background: #E9E3D6; }
@@ -140,3 +135,35 @@ body:has(.page-shell) {
 }
 .post-content .katex-display > .katex { max-width: none; }
 .post-content table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* ── 键盘焦点：Tab 走到哪里，橙色描边就跟到哪里（鼠标点击不出现） ── */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* 便当格和文章行是「透明链接盖在卡片上」，焦点落在透明层上，描边画到整张卡片 */
+.tile:has(.tile-hit:focus-visible),
+.post-row:has(.row-hit:focus-visible),
+a.tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.tile-hit:focus-visible,
+.row-hit:focus-visible { outline: none; }
+
+/* ── 系统开了「减少动态效果」：去掉悬停上浮和过渡 ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .tile:hover, a.tile:hover, .tile-latest:hover,
+  .post-entry:hover, .series-tile:hover { transform: none; }
+  .hero-figure { transform: none; }
+}

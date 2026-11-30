@@ -1,0 +1,11 @@
+{{- /* 覆盖 PaperMod：相对地址（如 index.xml）用 relLangURL 拼，原版原样输出，翻到 /page/2/ 会变成 /page/2/index.xml 而 404 */ -}}
+<div class="social-icons" {{ with .align}}align="{{.}}" {{- end }}>
+    {{- range site.Params.socialIcons }}
+    {{- $u := trim .url " " }}
+    {{- if not (strings.Contains $u "://") }}{{ $u = $u | relLangURL }}{{ end }}
+    <a href="{{ $u | safeURL }}" target="_blank" rel="noopener noreferrer me"
+        title="{{ (.title | default .name) | title }}">
+        {{ partial "svg.html" . }}
+    </a>
+    {{- end }}
+</div>

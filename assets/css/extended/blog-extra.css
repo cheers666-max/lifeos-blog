@@ -728,22 +728,6 @@ figure figcaption h4 {
   letter-spacing: -0.035em;
   margin: 0 0 1.3rem;
 }
-.hero-body {
-  max-width: 34em;
-  font-size: 1.02rem;
-  line-height: 1.85;
-  color: var(--secondary);
-}
-.hero-body p {
-  margin: 0 0 0.85em;
-}
-.hero-body p:last-child {
-  margin-bottom: 0;
-}
-.hero-body strong {
-  color: var(--content);
-  font-weight: 600;
-}
 .hero-links {
   margin-top: 1.6rem;
 }
@@ -759,105 +743,9 @@ figure figcaption h4 {
   margin: 0 0 1.5rem;
 }
 
-.series-block,
 .flows-block,
 .posts-block {
   margin-bottom: 3.4rem;
-}
-
-/* ── 主系列：唯一的视觉焦点 ── */
-.lead-series {
-  display: grid;
-  gap: 2.2rem;
-  align-items: center;
-  margin-bottom: 1.8rem;
-}
-.lead-series.has-figure {
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-}
-/* 手绘图是白底线稿，给一块干净底色让它浮起来 */
-.lead-figure {
-  background: #fff;
-  border: 1px solid var(--border);
-  padding: 1.1rem;
-}
-.lead-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.lead-name {
-  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.5rem;
-}
-.lead-name a {
-  color: var(--primary);
-}
-.lead-count {
-  font-size: 0.88rem;
-  color: var(--secondary);
-  margin: 0 0 1.1rem;
-}
-.lead-entry {
-  font-size: 1.02rem;
-  line-height: 1.6;
-  margin: 0 0 0.7rem;
-}
-/* 橙色整页只花在这一处：读者最该点的那个入口 */
-.lead-entry a {
-  color: var(--content);
-  font-weight: 600;
-  box-shadow: inset 0 -0.55em 0 rgba(249, 115, 22, 0.22);
-}
-.lead-entry a:hover {
-  box-shadow: inset 0 -1.15em 0 rgba(249, 115, 22, 0.28);
-}
-.lead-summary {
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--secondary);
-  margin: 0;
-}
-
-/* ── 其余系列：安静的一行一个 ── */
-.series-rest {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--border);
-}
-.series-rest li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  flex-wrap: wrap;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.rest-name {
-  font-weight: 600;
-  color: var(--primary);
-}
-.rest-name:hover {
-  color: #2563EB;
-}
-.rest-count {
-  font-size: 0.85rem;
-  color: var(--secondary);
-}
-.rest-entry {
-  font-size: 0.9rem;
-  color: var(--secondary);
-}
-.rest-entry a {
-  color: var(--secondary);
-  border-bottom: 1px solid var(--border);
-}
-.rest-entry a:hover {
-  color: #2563EB;
 }
 
 /* ── 文章列表：缩略图让手绘图在首页露脸 ── */
@@ -953,7 +841,6 @@ figure figcaption h4 {
 }
 
 /* 暗色下白底线稿会刺眼，垫一层略暖的浅色 */
-[data-theme="dark"] .lead-figure,
 [data-theme="dark"] .row-thumb {
   background: #E8E6E1;
   border-color: transparent;
@@ -962,19 +849,8 @@ figure figcaption h4 {
 [data-theme="dark"] .row-thumb.is-empty {
   background: rgba(255, 255, 255, 0.05);
 }
-/* 深色底上橙色需要更实一点才看得出是高亮 */
-[data-theme="dark"] .lead-entry a {
-  box-shadow: inset 0 -0.55em 0 rgba(249, 115, 22, 0.32);
-}
-[data-theme="dark"] .lead-entry a:hover {
-  box-shadow: inset 0 -1.15em 0 rgba(249, 115, 22, 0.38);
-}
 
 @media screen and (max-width: 760px) {
-  .lead-series.has-figure {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.4rem;
-  }
   .post-row {
     grid-template-columns: 92px minmax(0, 1fr);
     gap: 1rem;
@@ -996,7 +872,6 @@ body:has(.page-shell) {
 }
 
 /* 内容块是白的，等于把纸片压在草稿纸上 */
-body:has(.page-shell) .lead-figure,
 body:has(.page-shell) .row-thumb {
   box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
 }
