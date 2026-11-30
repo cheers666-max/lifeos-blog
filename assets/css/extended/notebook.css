@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════════════════════
+   手绘笔记本 v3 — 覆盖在 blog-extra.css 之上（文件名排序在它后面）
+   暖纸底色 + 霞鹜文楷标题 + 一个强调色（陶土橙）+ 荧光笔高亮
+   只换「皮」：字体、颜色、强调；不改各页面结构
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --theme: #FAF7F0;          /* 暖纸 */
+  --entry: #FFFDF8;          /* 压在纸上的卡片 */
+  --primary: #2A2520;        /* 墨色 */
+  --secondary: #6E655A;
+  --tertiary: #DCD3C3;
+  --content: #3A332C;
+  --border: #E7DFD0;
+  --code-bg: #F1ECE1;
+  --code-block-bg: #2B2724;
+  --accent: #D9622B;         /* 唯一的强调色 */
+  --accent-soft: rgba(217, 98, 43, 0.12);
+  --marker: rgba(255, 200, 70, 0.55);
+  --marker-soft: rgba(255, 200, 70, 0.32);
+  --font-hand: 'LXGW WenKai Screen', 'Kaiti SC', 'STKaiti', serif;
+}
+:root[data-theme="dark"] {
+  --theme: #1D1B18;
+  --entry: #26231F;
+  --primary: #ECE5D8;
+  --secondary: #A79D8E;
+  --tertiary: #3E3830;
+  --content: #D6CEC0;
+  --border: #36312A;
+  --code-bg: #2F2B26;
+  --code-block-bg: #26231F;
+  --accent: #F0874F;
+  --accent-soft: rgba(240, 135, 79, 0.14);
+  --marker: rgba(240, 170, 60, 0.32);
+  --marker-soft: rgba(240, 170, 60, 0.2);
+}
+
+body { background-color: var(--theme); }
+
+/* ── 字体：标题和品牌位用文楷，正文保持无衬线 ── */
+.logo a,
+.post-title,
+.page-header h1,
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.block-title,
+.hero-title,
+.bento-title,
+.entry-header h2,
+.series-card-head h3,
+.lead-name,
+.archive-year-header {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.post-header .post-title { font-weight: 400; letter-spacing: 0.01em; }
+.post-content h2 { border-bottom-color: var(--border); }
+.logo a { font-size: 1.35rem; }
+
+/* ── 强调色：把原来散落的蓝 / 橙统一成一个 ── */
+.post-content h2::before { background: var(--accent); }
+.post-content ul > li::marker,
+[data-theme="dark"] .post-content ul > li::marker { color: var(--accent); }
+.post-content a,
+[data-theme="dark"] .post-content a {
+  color: var(--accent);
+  text-decoration-color: var(--accent-soft);
+}
+.post-content a:hover { text-decoration-color: var(--accent); }
+::selection { background: var(--marker); }
+.link-name:hover,
+.rest-name:hover,
+.rest-entry a:hover,
+.pagination a:hover,
+.post-row:hover .row-title,
+[data-theme="dark"] .post-row:hover .row-title,
+[data-theme="dark"] .link-name:hover { color: var(--accent); }
+
+/* ── 荧光笔：正文加粗 = 划重点 ── */
+/* 文章里加粗很多，荧光笔只压在字的下沿、颜色减半，避免满屏黄 */
+.post-content strong {
+  font-weight: 600;
+  background: linear-gradient(transparent 70%, var(--marker-soft) 70%, var(--marker-soft) 94%, transparent 94%);
+  padding: 0 0.04em;
+}
+.marker {
+  background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%);
+  padding: 0 0.06em;
+}
+
+/* ── 导航：当前项用手绘感下划线 ── */
+#menu a span.active {
+  border-bottom: none;
+  background: linear-gradient(transparent 62%, var(--marker) 62%);
+}
+#menu .nav-search svg { width: 18px; height: 18px; vertical-align: -3px; }
+
+/* ── 页脚次要入口 ── */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.88rem;
+}
+.footer-links a { color: var(--secondary); }
+.footer-links a:hover { color: var(--accent); }
+
+/* ── 卡片、代码、引用跟着纸色走 ── */
+.post-entry,
+.lead-figure,
+.row-thumb { background: var(--entry); }
+blockquote { border-left-color: var(--accent); }
+
+/* 暗色下手绘白底线稿垫暖浅色，避免刺眼 */
+[data-theme="dark"] .lead-figure,
+[data-theme="dark"] .row-thumb:not(.is-empty),
+[data-theme="dark"] .bento-cover,
+[data-theme="dark"] .hero-figure { background: #E9E3D6; }
+
+/* 草稿纸点阵改成暖色 */
+body:has(.page-shell) {
+  background-image: radial-gradient(circle, rgba(90, 70, 40, 0.07) 1px, transparent 1px);
+}
+
+/* ── 修复：有目录的文章在 ≤1024px 时仍沿用桌面栏宽（clamp 最小 650px）导致整页横向溢出 ── */
+@media screen and (max-width: 1024px) {
+  .article-with-toc.has-toc .post-single { max-width: 100%; }
+}
+/* 修复：长公式（KaTeX 块级）在手机上把整页撑宽 —— 改成公式块内部横向滚动 */
+.post-content .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+.post-content .katex-display > .katex { max-width: none; }
+.post-content table { display: block; max-width: 100%; overflow-x: auto; }

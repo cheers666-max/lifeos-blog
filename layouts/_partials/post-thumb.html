@@ -1,0 +1,16 @@
+{{- /* 文章缩略图：有封面用封面；没有就用标题首字做一张「手写卡」兜底，不再显示空灰块
+       用法：partial "post-thumb.html" (dict "page" . "size" "320x220") */ -}}
+{{- $p := .page -}}
+{{- $size := .size | default "320x220" -}}
+{{- $img := "" -}}
+{{- with $p.Params.cover.image -}}
+  {{- with ($p.Resources.ByType "image").GetMatch (printf "*%s*" .) -}}{{ $img = . }}{{- end -}}
+{{- end -}}
+{{- if $img -}}
+  {{- $t := $img.Fill (printf "%s Center" $size) -}}
+  <img src="{{ $t.RelPermalink }}" alt="" loading="lazy" width="{{ $t.Width }}" height="{{ $t.Height }}">
+{{- else -}}
+  {{- $clean := replaceRE `^[\s《「“"#\p{P}\d]+` "" ($p.Title | plainify) -}}
+  {{- $glyph := substr ($clean | default $p.Title) 0 1 -}}
+  <span class="thumb-glyph" aria-hidden="true">{{ $glyph }}</span>
+{{- end -}}

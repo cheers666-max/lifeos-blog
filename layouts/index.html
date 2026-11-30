@@ -1,85 +1,100 @@
 {{- define "main" }}
 <div class="page-shell">
+{{- $cfg := site.Params.homeBento }}
+{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $byDate := $posts.ByDate.Reverse }}
 
-{{- /* ── Hero ── */ -}}
+{{- /* ── Hero：左边一句话 + 短介绍，右边手绘主视觉 ── */ -}}
 {{- with site.Params.homeInfoParams }}
-<section class="hero">
-  <h1 class="hero-title">{{ .Title | markdownify }}</h1>
-  <div class="hero-body">
-    {{ .Content | $.Page.RenderString (dict "display" "block") }}
+{{- $heroImg := "" }}
+{{- with $cfg }}{{ with site.GetPage .heroPage }}{{ $heroImg = .Resources.GetMatch $cfg.heroImage }}{{ end }}{{ end }}
+<section class="hero{{ if $heroImg }} has-figure{{ end }}">
+  <div class="hero-text">
+    <h1 class="hero-title">{{ replaceRE `，([^，]+)$` `，<br><span class="marker">$1</span>` .Title | safeHTML }}</h1>
+    {{- with $cfg.lead }}<p class="hero-lead">{{ . }}</p>{{ end }}
+    <div class="hero-links">
+      <a class="hero-cta" href="{{ "about/" | relLangURL }}">关于我 →</a>
+      {{ partial "social_icons.html" . }}
+    </div>
   </div>
-  <div class="hero-links">{{ partial "social_icons.html" . }}</div>
+  {{- with $heroImg }}
+  {{- $f := .Fit "760x560" }}
+  <figure class="hero-figure">
+    <img src="{{ $f.RelPermalink }}" alt="{{ $cfg.heroAlt }}" width="{{ $f.Width }}" height="{{ $f.Height }}" loading="eager">
+  </figure>
+  {{- end }}
 </section>
 {{- end }}
 
-{{- /* ── 正在写：最近更新的系列做主卡，其余列在下面 ── */ -}}
-{{- $series := site.Taxonomies.series }}
-{{- if $series }}
-  {{- /* 按最近更新排序 */ -}}
+{{- /* ── 主系列：hugo.yaml 的 featuredSeries 指定，未指定取最近更新的 ── */ -}}
+{{- $lead := dict }}
+{{- $rest := slice }}
+{{- with site.Taxonomies.series }}
   {{- $ranked := slice }}
-  {{- range $series }}
+  {{- range . }}
     {{- $pages := .Pages }}
     {{- $explicit := where $pages "Params.series_order" "!=" nil }}
     {{- $reading := cond (eq (len $explicit) (len $pages)) (sort $pages "Params.series_order" "asc") (sort $pages "Date" "asc") }}
-    {{- $latest := index (sort $pages "Date" "desc") 0 }}
-    {{- $ranked = $ranked | append (dict "term" .Page "pages" $pages "first" (index $reading 0) "latest" $latest) }}
+    {{- $ranked = $ranked | append (dict "term" .Page "pages" $pages "first" (index $reading 0) "latest" (index (sort $pages "Date" "desc") 0)) }}
   {{- end }}
   {{- $ranked = sort $ranked "latest.Date" "desc" }}
-  {{- /* 主卡系列：hugo.yaml 的 featuredSeries 指定，未指定则取最近更新的 */ -}}
-  {{- $lead := index $ranked 0 }}
-  {{- with site.Params.featuredSeries }}
-    {{- $picked := where $ranked "term.LinkTitle" . }}
-    {{- with $picked }}{{ $lead = index . 0 }}{{ end }}
-  {{- end }}
-  {{- $rest := where $ranked "term.LinkTitle" "!=" $lead.term.LinkTitle }}
+  {{- $lead = index $ranked 0 }}
+  {{- with site.Params.featuredSeries }}{{ with where $ranked "term.LinkTitle" . }}{{ $lead = index . 0 }}{{ end }}{{ end }}
+  {{- $rest = where $ranked "term.LinkTitle" "!=" $lead.term.LinkTitle }}
+{{- end }}
 
-<section class="series-block">
-  <h2 class="block-title">正在写</h2>
+{{- /* ── 便当格子 ── */ -}}
+{{- $latest := index $byDate 0 }}
+{{- $projectCount := 0 }}
+{{- range hugo.Data.projects }}{{ if .items }}{{ range .items }}{{ if .repo }}{{ $projectCount = add $projectCount 1 }}{{ end }}{{ end }}{{ end }}{{ end }}
+<section class="bento" aria-label="概览">
 
-  {{- with $lead }}
-    {{- /* 主卡配图：取该系列里第一张能找到的封面 */ -}}
-    {{- $cover := "" }}
-    {{- $alt := "" }}
-    {{- range .pages }}
-      {{- if and (not $cover) .Params.cover.image }}
-        {{- with (.Resources.ByType "image").GetMatch (printf "*%s*" .Params.cover.image) }}
-          {{- $cover = . }}
-        {{- end }}
-        {{- $alt = .Params.cover.alt | default .Title }}
-      {{- end }}
-    {{- end }}
-  <article class="lead-series{{ if $cover }} has-figure{{ end }}">
-    {{- with $cover }}
-    <div class="lead-figure">
-      <img src="{{ (.Fit "900x620").Permalink }}" alt="{{ $alt }}" loading="eager" width="{{ (.Fit "900x620").Width }}" height="{{ (.Fit "900x620").Height }}">
-    </div>
-    {{- end }}
-    <div class="lead-text">
-      <h3 class="lead-name"><a href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}</a></h3>
-      <p class="lead-count">{{ len .pages }} 篇，最近更新 {{ .latest.Date.Format "2006 年 1 月 2 日" }}</p>
-      <p class="lead-entry">
-        从<a href="{{ .first.RelPermalink }}">《{{ .first.Title }}》</a>开始读
-      </p>
-      {{- with .first.Params.summary }}<p class="lead-summary">{{ . }}</p>{{ end }}
-    </div>
+  {{- with $latest }}
+  <article class="tile tile-latest">
+    <a class="tile-hit" href="{{ .RelPermalink }}" aria-label="{{ .Title | plainify }}"></a>
+    <div class="bento-cover">{{ partial "post-thumb.html" (dict "page" . "size" "720x400") }}</div>
+    <p class="tile-label">最新长文 · {{ .Date.Format "2006-01-02" }}</p>
+    <h2 class="bento-title">{{ .Title }}</h2>
+    <p class="tile-summary">{{ .Summary | plainify | htmlUnescape | truncate 90 }}</p>
   </article>
   {{- end }}
 
-  {{- if $rest }}
-  <ul class="series-rest">
-    {{- range $rest }}
-    <li>
-      <a class="rest-name" href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}</a>
-      <span class="rest-count">{{ len .pages }} 篇</span>
-      <span class="rest-entry">从<a href="{{ .first.RelPermalink }}">《{{ .first.Title }}》</a>开始</span>
-    </li>
-    {{- end }}
-  </ul>
+  {{- with $cfg.now }}
+  <article class="tile tile-now">
+    <p class="tile-label">Now{{ with $cfg.nowUpdated }} · 更新于 {{ . }}{{ end }}</p>
+    <ul class="now-list">
+      {{- range . }}<li><span class="now-tag">{{ .label }}</span>{{ .text }}</li>{{ end }}
+    </ul>
+  </article>
   {{- end }}
-</section>
-{{- end }}
 
-{{- /* ── 近期心流 ── */ -}}
+  <a class="tile tile-stat" href="{{ "archives/" | relLangURL }}">
+    <span class="stat-num">{{ len $posts }}</span><span class="stat-label">篇文章 →</span>
+  </a>
+  <a class="tile tile-stat" href="{{ "projects/" | relLangURL }}">
+    <span class="stat-num">{{ $projectCount }}</span><span class="stat-label">个开源项目 →</span>
+  </a>
+
+  {{- with $lead }}
+  <article class="tile tile-series">
+    <p class="tile-label">主系列 · {{ len .pages }} 篇</p>
+    <h2 class="bento-title"><a href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}</a></h2>
+    <p class="tile-summary">从<a class="marker" href="{{ .first.RelPermalink }}">《{{ .first.Title }}》</a>开始读</p>
+    {{- with $rest }}
+    <ul class="series-chips">
+      {{- range . }}<li><a href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}<span>{{ len .pages }}</span></a></li>{{ end }}
+    </ul>
+    {{- end }}
+  </article>
+  {{- end }}
+
+  <a class="tile tile-github" href="https://github.com/cheers666-max" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+    <span class="stat-label">GitHub ↗<span class="gh-sub">cheers666-max · 代码、Demo 和复盘都从这里进</span></span>
+  </a>
+</section>
+
+{{- /* ── 近期心流：有内容才出现 ── */ -}}
 {{- with site.GetPage "/flows" }}
 {{- $flows := first 3 .RegularPages.ByDate.Reverse }}
 {{- if $flows }}
@@ -97,26 +112,15 @@
 {{- end }}
 {{- end }}
 
-{{- /* ── 文章列表：带缩略图 ── */ -}}
-{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $paginator := .Paginate $posts }}
+{{- /* ── 文章列表：最新那篇已在格子里，这里从第二篇开始 ── */ -}}
+{{- $paginator := .Paginate (after 1 $byDate) }}
 <section class="posts-block">
-  <h2 class="block-title">最新文章</h2>
+  <h2 class="block-title">更多文章</h2>
   <ul class="post-rows">
     {{- range $paginator.Pages }}
-    {{- $thumb := "" }}
-    {{- if .Params.cover.image }}
-      {{- with (.Resources.ByType "image").GetMatch (printf "*%s*" .Params.cover.image) }}
-        {{- $thumb = . }}
-      {{- end }}
-    {{- end }}
     <li class="post-row">
       <a class="row-hit" href="{{ .RelPermalink }}" aria-label="{{ .Title | plainify }}"></a>
-      <div class="row-thumb{{ if not $thumb }} is-empty{{ end }}">
-        {{- with $thumb }}
-        <img src="{{ (.Fill "320x220 Center").Permalink }}" alt="" loading="lazy" width="320" height="220">
-        {{- end }}
-      </div>
+      <div class="row-thumb">{{ partial "post-thumb.html" (dict "page" . "size" "320x220") }}</div>
       <div class="row-text">
         <h3 class="row-title">{{ .Title }}</h3>
         <p class="row-summary">{{ .Summary | plainify | htmlUnescape | truncate 96 }}</p>

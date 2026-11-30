@@ -18,40 +18,36 @@ minify:
   minifyOutput: true
 
 # Menu
+# 导航只放 4 个主入口 + 搜索图标；归档 / 标签 / 推荐在页脚（layouts/_partials/footer.html）
+# 心流有第一条内容后，把下面注释掉的那项打开
 menu:
   main:
-    - identifier: flows
-      name: 心流
-      url: /flows/
+    - identifier: posts
+      name: 文章
+      url: /posts/
       weight: 1
-    - identifier: projects
-      name: 项目
-      url: /projects/
-      weight: 7
-    - identifier: links
-      name: 推荐
-      url: /links/
-      weight: 6
     - identifier: series
       name: 系列
       url: /series/
-      weight: 5
-    - identifier: archives
-      name: 归档
-      url: /archives/
-      weight: 10
-    - identifier: search
-      name: 搜索
-      url: /search/
-      weight: 20
-    - identifier: tags
-      name: 标签
-      url: /tags/
-      weight: 30
+      weight: 2
+    - identifier: projects
+      name: 项目
+      url: /projects/
+      weight: 3
+    # - identifier: flows
+    #   name: 心流
+    #   url: /flows/
+    #   weight: 4
     - identifier: about
       name: 关于
       url: /about/
-      weight: 40
+      weight: 5
+    - identifier: search
+      name: ""
+      title: 搜索
+      url: /search/
+      weight: 20
+      pre: '<span class="nav-search" aria-label="搜索"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>'
 
 # Output formats
 outputs:
@@ -98,6 +94,24 @@ params:
       同时在给自己搭一套叫 LifeOS 的东西：一堆 AI Agent 加上 Notion 和 Obsidian，把学习、项目和日记跑成一个能自己转起来的系统。这里是它的输出口。
 
       写法上只有一条自己定的规矩：每个公式后面立刻拿真实数字算一遍。讲不清给八岁小孩听的，就当自己还没懂。图都是手画的。
+
+  # 首页便当布局（layouts/index.html）
+  homeBento:
+    # Hero 下面那句短介绍（上面 homeInfoParams.Content 的长版留给关于页口径，不在首页整段铺开）
+    lead: "我是 Ajing，做大模型训练，主业是教模型把一份 PPT 从头生成出来。这里记录我把一个概念真正学懂的过程——写不出来的地方，就是我还没懂的地方。"
+    # 右侧主视觉：取某篇文章目录里的一张手绘图
+    heroPage: "/posts/agent-loop-harness"
+    heroImage: "01-puppy-waiter-loop.png"
+    heroAlt: "西高地小狗叼着篮子在大厨和厨房之间来回跑"
+    # Now 格子：手动更新，写正在做的三件事
+    nowUpdated: "2026-11"
+    now:
+      - label: 在训
+        text: 教 Qwen 系模型把一份 PPT 从头生成出来
+      - label: 在读
+        text: Agent 内部机制：工具运行时、上下文与记忆、多 Agent 编排
+      - label: 在搭
+        text: LifeOS：一堆 AI Agent 加 Notion 和 Obsidian
 
   # Social icons
   socialIcons:
