@@ -10,6 +10,10 @@ series_order: 3
 ShowToc: true
 TocOpen: true
 math: true
+topic: ai
+book: algo
+night: 3
+status: done
 ---
 
 ## 研究生资料速记

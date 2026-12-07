@@ -1,0 +1,88 @@
+/* ═══════════════════════════════════════════════════════════════
+   夜谈体组件：{{< 问 >}} {{< 答 >}} {{< 算给你看 >}}
+   书系色由 front matter 的 book 决定（yt-algo / yt-zilv / yt-dushu），
+   没填 book 时退回全站强调色 --accent。改版只改这一个文件。
+   ═══════════════════════════════════════════════════════════════ */
+
+.yt-line, .yt-calc { --yt: var(--accent); --yt-soft: var(--accent-soft); }
+.yt-algo  { --yt: #1F5C45; --yt-soft: rgba(31, 92, 69, 0.07); }   /* 被讨厌的算法 · 林绿 */
+.yt-zilv  { --yt: #B4532A; --yt-soft: rgba(180, 83, 42, 0.07); }  /* 自律夜谈 · 陶土 */
+.yt-dushu { --yt: #2F5D7C; --yt-soft: rgba(47, 93, 124, 0.07); }  /* 读书夜谈 · 靛蓝 */
+[data-theme="dark"] .yt-algo  { --yt: #74C29F; --yt-soft: rgba(116, 194, 159, 0.10); }
+[data-theme="dark"] .yt-zilv  { --yt: #F0874F; --yt-soft: rgba(240, 135, 79, 0.10); }
+[data-theme="dark"] .yt-dushu { --yt: #7FB3D9; --yt-soft: rgba(127, 179, 217, 0.10); }
+
+/* ── 一问一答 ── */
+.post-content .yt-line {
+  display: grid;
+  grid-template-columns: 3.4em 1fr;
+  gap: 0 0.8em;
+  margin: 1.2em 0;
+}
+.post-content .yt-who {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--yt);
+  line-height: 1.9;
+  white-space: nowrap;
+}
+.post-content .yt-say > :first-child { margin-top: 0; }
+.post-content .yt-say > :last-child { margin-bottom: 0; }
+.post-content .yt-ask .yt-say {
+  font-family: var(--font-hand);
+  font-size: 1.08em;
+  color: var(--primary);
+}
+.post-content .yt-answer .yt-say {
+  border-left: 2px solid var(--yt-soft);
+  padding-left: 0.9em;
+}
+
+/* ── 算给你看 ── */
+.post-content .yt-calc {
+  margin: 1.6em 0;
+  padding: 0.9em 1.1em 1em;
+  border: 1.5px dashed var(--yt);
+  border-radius: 10px;
+  background: var(--yt-soft);
+}
+.post-content .yt-calc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6em;
+  margin-bottom: 0.6em;
+}
+.post-content .yt-calc-tag {
+  font-family: var(--font-hand);
+  font-size: 0.85em;
+  padding: 0.1em 0.7em;
+  border-radius: 999px;
+  background: var(--yt);
+  color: var(--theme);
+}
+.post-content .yt-calc-title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--primary);
+}
+.post-content .yt-calc-body > :first-child { margin-top: 0; }
+.post-content .yt-calc-body > :last-child { margin-bottom: 0; }
+.post-content .yt-calc-result {
+  margin-top: 0.8em;
+  padding-top: 0.6em;
+  border-top: 1px dashed var(--yt);
+  font-weight: 700;
+  color: var(--primary);
+}
+.post-content .yt-calc-result > span {
+  font-family: var(--font-hand);
+  color: var(--yt);
+  margin-right: 0.6em;
+}
+
+@media (max-width: 520px) {
+  .post-content .yt-line { grid-template-columns: 1fr; }
+  .post-content .yt-who { line-height: 1.5; }
+  .post-content .yt-answer .yt-say { padding-left: 0.7em; }
+}

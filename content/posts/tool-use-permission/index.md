@@ -14,6 +14,7 @@ cover:
   image: "01-five-doors.png"
   alt: "小狗站在五扇工具门前，叼着TOOL_HANDLERS对照表"
   caption: "s02+s03 就这两件事：给小狗五扇门（Tool Use），再给它戴一个三道锁项圈（Permission）"
+topic: ai
 ---
 
 上一篇我们讲透了 Agent Loop：大厨（LLM）发号施令，小狗（harness）跑来跑去执行。但 s01 的小狗只有一个厨房——大厨喊什么，它都只能跑厨房（bash）。

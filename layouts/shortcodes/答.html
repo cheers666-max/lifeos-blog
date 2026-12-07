@@ -1,0 +1,7 @@
+{{- /* 夜谈体：回答的一方。{{< 答 >}}……{{< /答 >}}，who 默认「导师」。
+       里面可以写 Markdown、公式，也可以嵌套 {{< 算给你看 >}} */ -}}
+{{- $book := .Page.Params.book -}}
+<div class="yt-line yt-answer{{ with $book }} yt-{{ . }}{{ end }}">
+  <span class="yt-who">{{ .Get "who" | default "导师" }}</span>
+  <div class="yt-say">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>
+</div>

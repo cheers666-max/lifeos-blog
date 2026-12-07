@@ -1,0 +1,7 @@
+{{- /* 夜谈体：提问的一方。用法见 docs/brand/yetan-style.md
+       {{< 问 >}}……{{< /问 >}}，who 默认「少年」，可改：{{< 问 who="读者" >}} */ -}}
+{{- $book := .Page.Params.book -}}
+<div class="yt-line yt-ask{{ with $book }} yt-{{ . }}{{ end }}">
+  <span class="yt-who">{{ .Get "who" | default "少年" }}</span>
+  <div class="yt-say">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>
+</div>

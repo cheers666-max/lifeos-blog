@@ -1,0 +1,12 @@
+{{- define "main" }}
+<div class="page-shell">
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+<section class="topic-grid topic-grid-full">
+  {{- range .Pages.ByWeight }}{{ partial "topic-card.html" . }}{{ end }}
+</section>
+<p class="topic-note">方块管写什么，书系管怎么写：被讨厌的算法、自律夜谈、读书夜谈都是夜谈体，可以落在任何一个方块里。</p>
+</div>
+{{- end }}

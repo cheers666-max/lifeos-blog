@@ -1,0 +1,4 @@
+{{- /* 文章所属主题方块的小标签。输入：文章页 */ -}}
+{{- with .Params.topic }}{{ with site.GetPage (printf "/topic/%s" .) }}
+<a class="topic-chip tp" style="{{ partial "topic-style.html" . | safeCSS }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{- end }}{{ end -}}

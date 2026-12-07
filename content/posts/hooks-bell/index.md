@@ -14,6 +14,7 @@ cover:
   image: "01-collar-hooks.png"
   alt: "小狗项圈上的四个挂钩，挂着四枚铃铛"
   caption: "s04 的核心：项圈上焊了四个挂钩，铃铛想挂什么挂什么——agent_loop 一行不改"
+topic: ai
 ---
 
 上一篇我们给小狗戴上三道锁项圈（Permission）。但三道锁是**焊死**的——`check_permission()` 函数硬编码在 agent_loop 里。想加一个日志记录？改 agent_loop。想加输出大小警告？再改 agent_loop。

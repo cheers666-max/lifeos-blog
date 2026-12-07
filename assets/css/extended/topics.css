@@ -1,0 +1,206 @@
+/* ═══════════════════════════════════════════════════════════════
+   主题方块：首页「六个方向」、/topic/ 总览、单个主题页、文章页标签
+   颜色不写在这里：每个方块在 content/topic/<key>/_index.md 里给 color / colorDark，
+   模板把它们写成 style="--tp:…;--tp-d:…"，这里只负责亮/暗切换。
+   ═══════════════════════════════════════════════════════════════ */
+
+.tp { --tpc: var(--tp, var(--accent)); }
+[data-theme="dark"] .tp { --tpc: var(--tp-d, var(--accent)); }
+
+/* ── 区块标题行 ── */
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.block-more { font-size: 0.9rem; color: var(--secondary); }
+.block-more:hover { color: var(--accent); }
+
+/* ── 六个方向：3 × 2 网格 ── */
+.topics-block { margin-bottom: 3rem; }
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.topic-grid-full { margin-bottom: 1.6rem; }
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  overflow: hidden;
+}
+.topic-card::before {          /* 顶部一道书系色，像笔记本的分隔签 */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--tpc);
+}
+.topic-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--tpc);
+  box-shadow: 0 12px 28px -20px rgba(60, 40, 20, 0.45);
+}
+.topic-card .tile-label { margin: 0; }
+.tc-name {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--tpc);
+}
+.tc-q {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--primary);
+}
+.tc-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tc-subs li {
+  font-size: 0.76rem;
+  padding: 0.1em 0.65em;
+  border-radius: 999px;
+  color: var(--content);
+  background: color-mix(in srgb, var(--tpc) 11%, transparent);
+}
+.tc-foot {
+  margin: auto 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tc-foot span {
+  font-weight: 600;
+  color: var(--tpc);
+  margin-right: 0.5em;
+}
+.topic-card.is-empty .tc-foot { font-style: normal; }
+
+.topic-note { font-size: 0.9rem; color: var(--secondary); margin-bottom: 3rem; }
+
+/* ── 夜谈书系格子（替换原来的主系列格） ── */
+.book-list { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.book-list li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px dashed var(--border);
+}
+.book-list li:first-child { border-top: 0; }
+.bk-spine { width: 10px; height: 30px; border-radius: 3px; background: var(--bk); }
+.book-list a,
+.book-list .bk-name {
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  color: var(--primary);
+}
+.book-list a { position: relative; z-index: 2; }
+.book-list a:hover { color: var(--accent); }
+.book-list small { font-size: 0.8rem; color: var(--secondary); white-space: nowrap; }
+
+/* ── 文章行里的主题标签 ── */
+.row-topic {
+  margin-left: 0.6em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tpc);
+}
+.row-topic::before { content: "● "; font-size: 0.7em; vertical-align: 0.15em; }
+
+/* ── 文章页标题上方：主题 · 书系 #NN ── */
+.post-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.85rem;
+}
+.topic-chip {
+  display: inline-block;
+  padding: 0.12em 0.75em;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tpc);
+  background: color-mix(in srgb, var(--tpc) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tpc) 35%, transparent);
+  text-decoration: none;
+}
+.topic-chip:hover { background: color-mix(in srgb, var(--tpc) 20%, transparent); }
+.post-content a.topic-chip, .post-kicker a.topic-chip { box-shadow: none; }
+.kicker-book { font-family: var(--font-hand); color: var(--secondary); }
+
+/* ── 单个主题页 ── */
+.topic-hero {
+  position: relative;
+  margin: 1.2rem 0 2.6rem;
+  padding: 1.6rem 1.6rem 1.4rem;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tpc) 8%, var(--entry));
+  border: 1px solid color-mix(in srgb, var(--tpc) 25%, var(--border));
+}
+.topic-hero .breadcrumbs { margin-bottom: 0.8rem; }
+.topic-title {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--font-hand);
+  font-size: 2.4rem;
+  line-height: 1.25;
+  color: var(--tpc);
+}
+.topic-q {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+.topic-redline {
+  margin: 1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px dashed color-mix(in srgb, var(--tpc) 40%, var(--border));
+  font-size: 0.88rem;
+  color: var(--secondary);
+}
+.topic-redline b { color: var(--tpc); margin-right: 0.6em; }
+
+.topic-next {
+  margin: 0 0 2.6rem;
+  padding: 1.1rem 1.3rem;
+  border: 1.5px dashed var(--tpc);
+  border-radius: 14px;
+}
+.topic-next ol { margin: 0.4rem 0 0; padding-left: 1.3em; line-height: 1.9; }
+.topic-next li { font-family: var(--font-hand); font-size: 1.05rem; color: var(--primary); }
+.topic-next li::marker { color: var(--tpc); }
+
+.topic-others { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem; }
+
+/* ── 响应式 ── */
+@media screen and (max-width: 900px) {
+  .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 560px) {
+  .topic-grid { grid-template-columns: minmax(0, 1fr); }
+  .topic-hero { padding: 1.2rem 1.1rem 1.1rem; }
+  .topic-title { font-size: 2rem; }
+}

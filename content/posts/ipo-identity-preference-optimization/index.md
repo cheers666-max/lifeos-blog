@@ -13,6 +13,7 @@ cover:
   image: "01-ipo-limiter.png"
   alt: "小黑把天平指针推到一个挡块就停"
   caption: "IPO = 给天平指针装个限位器:推到固定刻度 τ 就停,不再一路推到无穷"
+topic: ai
 ---
 
 这是「偏好优化家族」的第二篇,接着[上一篇 DPO](../dpo-preference-optimization/) 往下走——**建议先读完那篇**(天平、margin、隐含奖励、β 这些这里直接用)。一句话回顾 DPO:把"人对一对回答的好恶"直接变成损失,**把天平指针(margin)往好回答那边推**。

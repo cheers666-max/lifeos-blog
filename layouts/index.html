@@ -29,21 +29,17 @@
 </section>
 {{- end }}
 
-{{- /* ── 主系列：hugo.yaml 的 featuredSeries 指定，未指定取最近更新的 ── */ -}}
-{{- $lead := dict }}
-{{- $rest := slice }}
-{{- with site.Taxonomies.series }}
-  {{- $ranked := slice }}
-  {{- range . }}
-    {{- $pages := .Pages }}
-    {{- $explicit := where $pages "Params.series_order" "!=" nil }}
-    {{- $reading := cond (eq (len $explicit) (len $pages)) (sort $pages "Params.series_order" "asc") (sort $pages "Date" "asc") }}
-    {{- $ranked = $ranked | append (dict "term" .Page "pages" $pages "first" (index $reading 0) "latest" (index (sort $pages "Date" "desc") 0)) }}
-  {{- end }}
-  {{- $ranked = sort $ranked "latest.Date" "desc" }}
-  {{- $lead = index $ranked 0 }}
-  {{- with site.Params.featuredSeries }}{{ with where $ranked "term.LinkTitle" . }}{{ $lead = index . 0 }}{{ end }}{{ end }}
-  {{- $rest = where $ranked "term.LinkTitle" "!=" $lead.term.LinkTitle }}
+{{- /* ── 六个方向：主题方块，元数据在 content/topic/<key>/_index.md ── */ -}}
+{{- with site.GetPage "/topic" }}
+<section class="topics-block" aria-label="六个方向">
+  <div class="block-head">
+    <h2 class="block-title">六个方向</h2>
+    <a class="block-more" href="{{ .RelPermalink }}">全部主题 →</a>
+  </div>
+  <div class="topic-grid">
+    {{- range .Pages.ByWeight }}{{ partial "topic-card.html" . }}{{ end }}
+  </div>
+</section>
 {{- end }}
 
 {{- /* ── 便当格子 ── */ -}}
@@ -78,16 +74,24 @@
     <span class="stat-num">{{ $projectCount }}</span><span class="stat-label">个开源项目 →</span>
   </a>
 
-  {{- with $lead }}
-  <article class="tile tile-series">
-    <p class="tile-label">主系列 · {{ len .pages }} 篇</p>
-    <h2 class="bento-title"><a href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}</a></h2>
-    <p class="tile-summary">从<a class="marker" href="{{ .first.RelPermalink }}">《{{ .first.Title }}》</a>开始读</p>
-    {{- with $rest }}
-    <ul class="series-chips">
-      {{- range . }}<li><a href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}<span>{{ len .pages }}</span></a></li>{{ end }}
+  {{- with $cfg.books }}
+  <article class="tile tile-series tile-books">
+    <p class="tile-label">夜谈书系 · 少年问，导师答</p>
+    <h2 class="bento-title">三个书系，一种讲法</h2>
+    <ul class="book-list">
+      {{- range . }}
+      {{- $ps := where $posts "Params.book" .key }}
+      {{- $term := "" }}{{ with .series }}{{ $term = site.GetPage (printf "/series/%s" .) }}{{ end }}
+      <li style="--bk:{{ .color | safeCSS }}">
+        <span class="bk-spine" aria-hidden="true"></span>
+        {{- if and $ps $term }}
+        <a href="{{ $term.RelPermalink }}">{{ .name }}</a><small>已出 {{ len $ps }} 篇</small>
+        {{- else }}
+        <span class="bk-name">{{ .name }}</span><small>第一篇在写</small>
+        {{- end }}
+      </li>
+      {{- end }}
     </ul>
-    {{- end }}
   </article>
   {{- end }}
 
@@ -120,20 +124,7 @@
 <section class="posts-block">
   <h2 class="block-title">更多文章</h2>
   <ul class="post-rows">
-    {{- range $paginator.Pages }}
-    <li class="post-row">
-      <a class="row-hit" href="{{ .RelPermalink }}" aria-label="{{ .Title | plainify }}"></a>
-      <div class="row-thumb">{{ partial "post-thumb.html" (dict "page" . "size" "320x220") }}</div>
-      <div class="row-text">
-        <h3 class="row-title">{{ .Title }}</h3>
-        <p class="row-summary">{{ .Summary | plainify | htmlUnescape | truncate 96 }}</p>
-        <p class="row-meta">
-          {{ .Date.Format "2006-01-02" }}
-          {{- with .Params.series }}<span class="row-series">{{ index . 0 }}</span>{{ end }}
-        </p>
-      </div>
-    </li>
-    {{- end }}
+    {{- range $paginator.Pages }}{{ partial "post-row.html" . }}{{ end }}
   </ul>
 
   {{- if gt $paginator.TotalPages 1 }}

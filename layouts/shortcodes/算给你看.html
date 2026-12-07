@@ -1,0 +1,14 @@
+{{- /* 夜谈体：把数字一步步代进去的算式框。
+       {{< 算给你看 title="一句话说算什么" result="最后得到什么" >}}逐步计算（Markdown）{{< /算给你看 >}}
+       title、result 都可省；颜色跟随 front matter 的 book */ -}}
+{{- $book := .Page.Params.book -}}
+<aside class="yt-calc{{ with $book }} yt-{{ . }}{{ end }}" aria-label="算给你看">
+  <div class="yt-calc-head">
+    <span class="yt-calc-tag">算给你看</span>
+    {{- with .Get "title" }}<span class="yt-calc-title">{{ . }}</span>{{ end }}
+  </div>
+  <div class="yt-calc-body">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>
+  {{- with .Get "result" }}
+  <div class="yt-calc-result"><span>结论</span>{{ . | $.Page.RenderString }}</div>
+  {{- end }}
+</aside>

@@ -1,0 +1,14 @@
+{{- /* 文章列表的一行（首页、主题页共用）。输入：文章页 */ -}}
+<li class="post-row">
+  <a class="row-hit" href="{{ .RelPermalink }}" aria-label="{{ .Title | plainify }}"></a>
+  <div class="row-thumb">{{ partial "post-thumb.html" (dict "page" . "size" "320x220") }}</div>
+  <div class="row-text">
+    <h3 class="row-title">{{ .Title }}</h3>
+    <p class="row-summary">{{ .Summary | plainify | htmlUnescape | truncate 96 }}</p>
+    <p class="row-meta">
+      {{ .Date.Format "2006-01-02" }}
+      {{- with .Params.topic }}{{ with site.GetPage (printf "/topic/%s" .) }}<span class="row-topic tp" style="{{ partial "topic-style.html" . | safeCSS }}">{{ .Title }}</span>{{ end }}{{ end }}
+      {{- with .Params.series }}<span class="row-series">{{ index . 0 }}</span>{{ end }}
+    </p>
+  </div>
+</li>

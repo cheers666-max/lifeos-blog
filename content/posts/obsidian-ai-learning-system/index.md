@@ -9,6 +9,7 @@ series: ["Obsidian Learning OS"]
 mermaid: true
 ShowToc: true
 TocOpen: true
+topic: growth
 ---
 
 很多人用 AI 学习时，会遇到一个问题：AI 讲得很多，但学完之后没留下结构。

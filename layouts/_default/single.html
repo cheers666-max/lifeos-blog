@@ -8,6 +8,9 @@
   <article class="post-single">
     <header class="post-header">
       {{ partial "breadcrumbs.html" . }}
+      {{- if .Params.topic }}
+      <p class="post-kicker">{{ partial "topic-chip.html" . }}{{ with .Params.book }}{{ range site.Params.homeBento.books }}{{ if eq .key $.Params.book }}<span class="kicker-book">{{ .name }}{{ with $.Params.night }} #{{ printf "%02d" . }}{{ end }}</span>{{ end }}{{ end }}{{ end }}</p>
+      {{- end }}
       <h1 class="post-title entry-hint-parent">
         {{ .Title }}
         {{- if .Draft }}

@@ -13,6 +13,7 @@ cover:
   image: "learning-os-teaching-loop.png"
   alt: "Learning OS 教学循环"
   caption: "Probe → Plan → Teach → Quiz → Persist:答错不推进,过程进 Sessions,结论进 Knowledge"
+topic: growth
 ---
 
 [上一篇](../learning-os-architecture/)拆了框架结构，这一篇只做一件事：**跟着走一遍**。

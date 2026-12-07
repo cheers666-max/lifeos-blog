@@ -14,6 +14,7 @@ cover:
   image: "01-puppy-waiter-loop.png"
   alt: "西高地小狗叼着篮子在大厨和厨房之间来回跑"
   caption: "Agent Loop 就这一件事：小狗(harness)在大厨(LLM)和厨房(工具)之间来回传菜，直到大厨说停"
+topic: ai
 ---
 
 很多人讲 Agent，一上来就是"multi-step reasoning""tool-augmented LLM"，听着很高级但不知道里面到底在跑什么。

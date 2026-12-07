@@ -1,0 +1,35 @@
+{{- define "main" }}
+{{- $posts := .Pages.ByDate.Reverse }}
+<div class="page-shell">
+<header class="topic-hero tp" style="{{ partial "topic-style.html" . | safeCSS }}">
+  {{ partial "breadcrumbs.html" . }}
+  <p class="tile-label">{{ printf "%02d" .Weight }} · {{ with $posts }}{{ len . }} 篇{{ else }}筹备中{{ end }}</p>
+  <h1 class="topic-title">{{ .Title }}</h1>
+  <p class="topic-q">{{ .Params.question }}</p>
+  {{- with .Params.subs }}<ul class="tc-subs">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{- with .Params.redline }}<p class="topic-redline"><b>边界</b>{{ . }}</p>{{ end }}
+</header>
+
+{{- with $posts }}
+<section class="posts-block">
+  <h2 class="block-title">已经聊过的</h2>
+  <ul class="post-rows">{{ range . }}{{ partial "post-row.html" . }}{{ end }}</ul>
+</section>
+{{- end }}
+
+{{- with .Params.next }}
+<section class="topic-next tp" style="{{ partial "topic-style.html" $ | safeCSS }}">
+  <h2 class="block-title">接下来要聊的</h2>
+  <ol>{{ range . }}<li>{{ . }}</li>{{ end }}</ol>
+</section>
+{{- end }}
+
+{{- with site.GetPage "/topic" }}
+<nav class="topic-others" aria-label="其他主题">
+  {{- range .Pages.ByWeight }}{{ if ne .RelPermalink $.RelPermalink }}
+  <a class="topic-chip tp" style="{{ partial "topic-style.html" . | safeCSS }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- end }}{{ end }}
+</nav>
+{{- end }}
+</div>
+{{- end }}

@@ -1,0 +1,2 @@
+{{- /* 输入：topic 的 term 页。输出 style 属性里的配色变量（亮/暗两套），颜色只在 content/topic/<key>/_index.md 里写一次 */ -}}
+{{- with . -}}--tp:{{ .Params.color }};--tp-d:{{ .Params.colorDark | default .Params.color }}{{- end -}}

@@ -14,6 +14,7 @@ cover:
   relative: true
   alt: "通过率饱和在 100%，而 clean rate 卡在 88%"
   caption: "指标满了，问题还在——这是所有 reward 设计的起点"
+topic: ai
 ---
 
 前面三篇（[DPO](../dpo-preference-optimization/)、[IPO](../ipo-identity-preference-optimization/)、[GRPO](../grpo-group-relative-policy-optimization/)）讲的是**方法本身**：损失怎么推、advantage 怎么算。

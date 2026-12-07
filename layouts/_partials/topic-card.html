@@ -1,0 +1,15 @@
+{{- /* 一个主题方块的卡片（首页 + /topic/ 共用）。输入：topic 的 term 页 */ -}}
+{{- $posts := .Pages.ByDate.Reverse }}
+<article class="tile topic-card tp{{ if not $posts }} is-empty{{ end }}" style="{{ partial "topic-style.html" . | safeCSS }}">
+  <a class="tile-hit" href="{{ .RelPermalink }}" aria-label="主题：{{ .Title }}"></a>
+  <p class="tile-label">{{ printf "%02d" .Weight }} · {{ with $posts }}{{ len . }} 篇{{ else }}筹备中{{ end }}</p>
+  <h3 class="tc-name">{{ .Title }}</h3>
+  <p class="tc-q">{{ .Params.question }}</p>
+  {{- with .Params.subs }}
+  <ul class="tc-subs">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  {{- end }}
+  <p class="tc-foot">
+    {{- if $posts }}{{ with index $posts 0 }}<span>最新</span>{{ .Title }}{{ end }}
+    {{- else }}{{ with .Params.next }}<span>第一篇在写</span>{{ index . 0 }}{{ end }}{{ end -}}
+  </p>
+</article>

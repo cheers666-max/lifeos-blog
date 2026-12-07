@@ -14,6 +14,10 @@ cover:
   image: "01.jpg"
   alt: "梯度下降优化：SGD vs Momentum vs Adam 的下山轨迹对比"
   caption: "同一片损失曲面，不同优化器走出完全不同的路径"
+topic: ai
+book: algo
+night: 5
+status: done
 ---
 
 上一篇我们知道了损失函数给模型打分，反向传播算出梯度。现在的问题是：拿到梯度之后，怎么更新权重？最朴素的答案是梯度下降——但 60 年的研究表明，这个「怎么走」的问题远比想象的复杂。

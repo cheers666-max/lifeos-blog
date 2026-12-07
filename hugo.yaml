@@ -19,25 +19,26 @@ minify:
   minifyOutput: true
 
 # Menu
-# 导航放 5 个主入口 + 搜索图标（探索 = 远端门户的领域页，09-27 那版合进来的）；归档 / 标签 / 推荐在页脚（layouts/_partials/footer.html）
+# 导航放 5 个主入口 + 搜索图标；主题 = 六个兴趣方向（content/topic/）
+# 探索（远端门户的领域页）、归档 / 标签 / 推荐在页脚（layouts/_partials/footer.html）
 # 心流有第一条内容后，把下面注释掉的那项打开
 menu:
   main:
+    - identifier: topic
+      name: 主题
+      url: /topic/
+      weight: 1
     - identifier: posts
       name: 文章
       url: /posts/
-      weight: 1
+      weight: 2
     - identifier: series
       name: 系列
       url: /series/
-      weight: 2
+      weight: 3
     - identifier: projects
       name: 项目
       url: /projects/
-      weight: 3
-    - identifier: explore
-      name: 探索
-      url: /explore/
       weight: 4
     # - identifier: flows
     #   name: 心流
@@ -65,10 +66,8 @@ params:
   env: production
   # 首页主列表只放正式文章；心流走 /flows/ 自己的流
   mainSections: ["posts"]
-  # 首页主卡展示哪个系列（留空则自动取最近更新的那个）
-  featuredSeries: "Claude Code Harness 内部架构"
   title: LifeOS
-  description: "先建直觉、再上公式、最后算给你看 —— 大模型对齐算法、Claude Code 内部机制与 Obsidian 学习系统的深度笔记"
+  description: "慢慢聊，聊到能算 —— AI 算法、个人成长、财经、工程、产品与健康，每个数字都算给你看"
   keywords: [DPO, IPO, GRPO, RLHF, 偏好优化, 大模型对齐, Claude Code, Agent, Harness, Obsidian, 学习系统]
   author: "Ajing"
   # 没有封面的页面（含首页）分享时用这张；有封面的文章用自己的封面
@@ -92,7 +91,7 @@ params:
 
   # Homepage
   homeInfoParams:
-    Title: "先建直觉，再上公式，最后算给你看"
+    Title: "慢慢聊，聊到能算"
     Content: |
       我是 Ajing，做大模型训练，主业是教模型把一份 PPT 从头生成出来。
 
@@ -105,13 +104,25 @@ params:
   # 首页便当布局（layouts/index.html）
   homeBento:
     # Hero 下面那句短介绍（上面 homeInfoParams.Content 的长版留给关于页口径，不在首页整段铺开）
-    lead: "我是 Ajing，做大模型训练，主业是教模型把一份 PPT 从头生成出来。这里记录我把一个概念真正学懂的过程——写不出来的地方，就是我还没懂的地方。"
+    lead: "我是 Ajing，做大模型训练。这里用夜谈的方式，把我关心的六个方向一个个聊透：先建直觉，再上公式，最后拿真实数字算给你看。写不出来的地方，就是我还没懂的地方。"
     # 右侧主视觉：取某篇文章目录里的一张手绘图
     heroPage: "/posts/agent-loop-harness"
     heroImage: "01-puppy-waiter-loop.png"
     heroAlt: "西高地小狗叼着篮子在大厨和厨房之间来回跑"
     # Now 格子：手动更新，写正在做的三件事
     nowUpdated: "2026-11"
+    # 三个夜谈书系：首页书架格子按这个顺序；series 填对应的系列名（有文章后才会链接过去）
+    books:
+      - key: algo
+        name: 被讨厌的算法
+        series: 被讨厌的算法
+        color: "#1F5C45"
+      - key: zilv
+        name: 自律夜谈
+        color: "#B4532A"
+      - key: dushu
+        name: 读书夜谈
+        color: "#2F5D7C"
     now:
       - label: 在训
         text: 教 Qwen 系模型把一份 PPT 从头生成出来
@@ -156,6 +167,7 @@ taxonomies:
   category: categories
   tag: tags
   series: series
+  topic: topic
 
 # Privacy settings
 privacy:

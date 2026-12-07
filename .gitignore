@@ -24,3 +24,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.log
+
+# 品牌方案页含 Notion 私人数据，只留本地
+docs/brand/*.html

@@ -9,6 +9,7 @@ series: ["Obsidian Learning OS"]
 mermaid: true
 ShowToc: true
 TocOpen: true
+topic: growth
 ---
 
 多设备管理最危险的场景，不是某台电脑没有及时同步，而是两台电脑都认为自己拥有“最新版本”。

@@ -14,6 +14,7 @@ cover:
   image: "learning-os-layers.png"
   alt: "Learning OS 四层架构"
   caption: "捕获层、项目层、知识层、运行层——四层是骨架,五条约束才是让它不塌的东西"
+topic: growth
 ---
 
 前三篇讲了这套系统为什么成立、怎么装起来、多设备怎么同步。这一篇只回答一个问题：

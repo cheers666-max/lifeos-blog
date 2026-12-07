@@ -14,6 +14,10 @@ cover:
   image: "01.jpg"
   alt: "从 AI 寒冬到复兴：反向传播融化了冰封的神经网络"
   caption: "1986 年 Nature 上的一篇论文，解冻了被冰封 17 年的神经网络"
+topic: ai
+book: algo
+night: 2
+status: done
 ---
 
 ## 第一夜：一个让整个领域复活的算法

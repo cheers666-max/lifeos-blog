@@ -12,6 +12,7 @@ cover:
   image: "02-mirror-vs-source.png"
   alt: "西高地白梗：左边在多个盒子间复制连出一团乱线，右边一个真身加几根干净指针"
   caption: "把'多份互相镜像 + 定时同步'换成'一份真身 + 多个软链指针'，同步问题自己就没了"
+topic: eng
 ---
 
 我日常同时开 4 个 AI coding agent：Claude Code、Codex、opencode、Gemini。它们都支持 "skill"——把一段提示词 + 工具定义 + 示例塞进一个文件夹，agent 就能调用。问题是，每个 agent 把 skill 放在**自己的目录**里，于是同一台电脑上，skill 被关进了四个互不相通的抽屉。

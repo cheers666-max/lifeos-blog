@@ -13,6 +13,7 @@ cover:
   image: "01-teacher-vs-peer.png"
   alt: "PPO 老师打分 vs GRPO 同学互评"
   caption: "PPO 靠一个『老师』(critic)打分;GRPO 让一组答案『同学互评』,扔掉了 critic"
+topic: ai
 ---
 
 前两篇([DPO](../dpo-preference-optimization/)、[IPO](../ipo-identity-preference-optimization/))走的是"**绕开强化学习**"那条路——把偏好直接变成一条监督损失。这篇讲**另一条路**:**真的跑强化学习,但把它做便宜了**。这就是 **GRPO**(Group Relative Policy Optimization,组相对策略优化),DeepSeek-R1 就是用它训出推理能力的。

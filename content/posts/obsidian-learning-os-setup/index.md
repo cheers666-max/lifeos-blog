@@ -9,6 +9,7 @@ series: ["Obsidian Learning OS"]
 mermaid: true
 ShowToc: true
 TocOpen: true
+topic: growth
 ---
 
 现在，我开始一次学习的动作大致是这样的：

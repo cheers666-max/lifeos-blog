@@ -14,6 +14,10 @@ cover:
   image: "01.jpg"
   alt: "生物神经元与人工神经元的对照"
   caption: "一个人工神经元，是对生物神经元一次非常粗暴的简化"
+topic: ai
+book: algo
+night: 1
+status: done
 ---
 
 > 从生物神经元到感知机，从异或危机到万能近似——神经网络的第一性原理。
