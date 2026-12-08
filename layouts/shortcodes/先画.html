@@ -1,12 +1,12 @@
 {{- /* 夜谈体：先画再看。读者凭感觉画一条曲线，再叠上真实曲线。
        {{< 先画 fn="regain" xmax="0.8" ymax="4" mark="0.5" xprefix="跌" >}}揭晓后显示的话（Markdown）{{< /先画 >}}
-       fn 只能用 assets/js/yetan.js 里登记过的函数：regain（跌 x 后回本要涨多少）
+       fn 可以是登记过的名字（regain：跌 x 后回本要涨多少），也可以直接写关于 x 的表达式，如 fn="Math.pow(1.07, x) - 1"
        不支持脚本时，直接显示里面的话 */ -}}
 {{- $book := .Page.Params.book -}}
 <figure class="yt-draw{{ with $book }} yt-{{ . }}{{ end }}" data-fn="{{ .Get "fn" }}" data-xmax="{{ .Get "xmax" | default "1" }}" data-ymax="{{ .Get "ymax" | default "1" }}" data-mark="{{ .Get "mark" }}" data-xprefix="{{ .Get "xprefix" }}">
   <div class="yt-draw-fig" hidden><svg role="img" aria-label="在这里画出你以为的曲线"></svg></div>
   <p class="yt-draw-err" aria-live="polite"></p>
-  <div class="yt-draw-btns" hidden><button type="button" class="yt-draw-go">看真实曲线</button><button type="button" class="yt-draw-reset">重画</button></div>
+  <div class="yt-draw-btns" hidden><button type="button" class="yt-draw-go">看真实曲线</button><button type="button" class="yt-draw-reset">重画</button><button type="button" class="yt-draw-skip">不画了，直接看</button></div>
   <div class="yt-draw-ans">
     <p class="yt-draw-verdict"></p>
     {{- with strings.TrimSpace .Inner }}{{ . | $.Page.RenderString (dict "display" "block") }}{{ end }}

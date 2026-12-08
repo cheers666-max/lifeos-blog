@@ -120,6 +120,7 @@
 .post-content .yt-draw button:hover,
 .post-content .yt-quiz button:hover { border-color: var(--yt); }
 .post-content .yt-guess button.on,
+.post-content .yt-guess .yt-guess-sure button.on,
 .post-content .yt-quiz button.on { border-color: var(--yt); color: var(--yt); background: var(--yt-soft); }
 .post-content .yt-guess button:disabled { cursor: default; }
 .post-content .yt-guess-go,
@@ -136,6 +137,10 @@
   border-radius: 12px;
 }
 .post-content .yt-guess-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.4em; }
+.post-content .yt-guess-sure { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0.5em 0 0.6em; font-size: 0.9em; color: var(--secondary); }
+.post-content .yt-guess-sure[hidden] { display: none; }
+.post-content .yt-guess-sure span { margin-right: 4px; }
+.post-content .yt-guess .yt-guess-sure button { font-size: 0.9rem; padding: 0.25em 0.8em; }
 .post-content .yt-guess-err, .post-content .yt-draw-err { min-height: 1.3em; margin: 0.2em 0; font-size: 0.88em; color: #b0412e; }
 .post-content .yt-guess-err:empty, .post-content .yt-draw-err:empty { display: none; }
 .post-content .yt-draw-btns { margin-top: 0.7em; }
@@ -166,9 +171,13 @@
   border-bottom: 2px dotted var(--yt, var(--accent));
   padding: 0 2px;
   cursor: ew-resize;
-  touch-action: none;
+  touch-action: pan-y;          /* 竖着划照常滚页面，横着拖才调数 */
   user-select: none;
+  position: relative;
 }
+/* 手指点不中小数字：透明热区撑到 44px 高 */
+.post-content .yt-var.is-live { display: inline-block; line-height: 1.2; }
+.post-content .yt-var.is-live > .yt-hit { position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
 .post-content .yt-var.is-live::before { content: "‹"; opacity: 0.5; margin-right: 1px; }
 .post-content .yt-var.is-live::after { content: "›"; opacity: 0.5; margin-left: 1px; }
 .post-content .yt-var.is-drag { background: var(--yt-soft, var(--accent-soft)); border-radius: 4px; }
@@ -218,6 +227,42 @@
 .post-content .yt-draw-verdict:empty { display: none; }
 .post-content .yt-draw-ans > :last-child { margin-bottom: 0; }
 
+/* 全景 */
+.post-content .yt-pano { margin: 1.2em 0; }
+.post-content .yt-pano-fig {
+  position: relative;
+  height: 230px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--entry);
+}
+.post-content .yt-pano:not([data-options]) .yt-pano-fig { touch-action: pan-y; cursor: ew-resize; }
+.post-content .yt-pano-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.post-content .yt-pano .grid { stroke: var(--border); }
+.post-content .yt-pano .zero { stroke: var(--secondary); stroke-width: 1.2; }
+.post-content .yt-pano .tick { font-size: 12px; fill: var(--secondary); font-variant-numeric: tabular-nums; }
+.post-content .yt-pano .axis { font-size: 12.5px; fill: var(--secondary); }
+.post-content .yt-pano .curve { fill: none; stroke: var(--yt, var(--accent)); stroke-width: 3; stroke-linejoin: round; }
+.post-content .yt-pano .guide { stroke: var(--yt, var(--accent)); stroke-dasharray: 3 4; opacity: 0.6; }
+.post-content .yt-pano .dot { fill: var(--yt, var(--accent)); stroke: var(--entry); stroke-width: 3; }
+.post-content .yt-pano .now { font-size: 14px; font-weight: 700; fill: var(--primary); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--entry); stroke-width: 5px; stroke-linejoin: round; }
+.post-content .yt-pano .bar .val { paint-order: stroke; stroke: var(--entry); stroke-width: 4px; }
+.post-content .yt-pano .bar { cursor: pointer; outline: none; }
+.post-content .yt-pano .bar .hit { fill: transparent; }
+/* 正负用绿 / 红（和「算出」的 tone 一致），选中的那根实色，其余淡一档 */
+.post-content .yt-pano .bar { --pos: #2f6b3f; --neg: #b0412e; }
+[data-theme="dark"] .post-content .yt-pano .bar { --pos: #86c99a; --neg: #f08a78; }
+.post-content .yt-pano .bar .col { fill: color-mix(in srgb, var(--pos) 40%, transparent); transition: fill 0.2s; }
+.post-content .yt-pano .bar.neg .col { fill: color-mix(in srgb, var(--neg) 40%, transparent); }
+.post-content .yt-pano .bar.on .col { fill: var(--pos); }
+.post-content .yt-pano .bar.on.neg .col { fill: var(--neg); }
+.post-content .yt-pano .bar .val { font-size: 12.5px; fill: var(--secondary); font-variant-numeric: tabular-nums; }
+.post-content .yt-pano .bar.on .val { fill: var(--primary); font-weight: 700; }
+.post-content .yt-pano .bar.on .lab { fill: var(--primary); font-weight: 700; }
+.post-content .yt-pano .bar:focus-visible .col { stroke: var(--primary); stroke-width: 2; }
+.post-content .yt-pano figcaption { margin-top: 0.5em; font-size: 0.9em; font-weight: 400; color: var(--secondary); text-align: center; }
+.post-content .yt-pano figcaption > p { margin: 0; }
+
 /* 夜末三问 */
 .post-content .yt-quiz { margin: 2em 0 1.4em; padding: 1em 1.1em; border: 1.5px dashed var(--yt); border-radius: 12px; background: var(--yt-soft); }
 .post-content .yt-quiz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em; margin-bottom: 0.6em; font-size: 0.9em; color: var(--secondary); }
@@ -235,10 +280,12 @@
 @keyframes yt-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
   .post-content .yt-guess-ans.show, .post-content .yt-draw-ans.show { animation: none; }
+  .post-content .yt-pano .bar .col { transition: none; }
 }
 @media (max-width: 520px) {
   .post-content .yt-knob { grid-template-columns: minmax(0, 1fr) 3.5em; }
   .post-content .yt-knob-label { grid-column: 1 / 3; }
   .post-content .yt-draw-fig { height: 240px; }
+  .post-content .yt-pano-fig { height: 210px; }
   .post-content .yt-meter { grid-template-columns: 4.2em minmax(0, 1fr) 4em; }
 }

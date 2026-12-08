@@ -1,0 +1,17 @@
+{{- /* 夜谈体：全景图。把一个「算出」的结果，对某个参数的全部取值一次画出来，当前取值标成一个点，跟着「可调」联动。
+       曲线：{{< 全景 x="lam" from="1" to="4" y="g" xlabel="损失权重 λ" ylabel="要赚多少才抵得上（块）" >}}说明（Markdown）{{< /全景 >}}
+       柱子：{{< 全景 x="k" options="每天:252,每周:52,每月:12,每年:1" y="feel" ylabel="一年累计感受" sep="true" sign="true" >}}
+       x 必须是正文里某个「可调」的 name；y 是 calc 里的名字或表达式
+       可选：xd 横轴小数位，d 纵轴小数位，sep 千分位，sign 正负号，yunit 数值后缀
+       不支持脚本时，只显示下面的说明文字 */ -}}
+{{- $book := .Page.Params.book -}}
+<figure class="yt-pano{{ with $book }} yt-{{ . }}{{ end }}" data-x="{{ .Get "x" }}" data-y="{{ .Get "y" }}"
+  {{- with .Get "options" }} data-options="{{ . }}"{{ else }} data-from="{{ .Get "from" }}" data-to="{{ .Get "to" }}"{{ end }}
+  {{- with .Get "xd" }} data-xd="{{ . }}"{{ end }}{{ with .Get "d" }} data-d="{{ . }}"{{ end }}
+  {{- with .Get "sep" }} data-sep="{{ . }}"{{ end }}{{ with .Get "sign" }} data-sign="{{ . }}"{{ end }}
+  {{- with .Get "yunit" }} data-yunit="{{ . }}"{{ end }}{{ with .Get "xlabel" }} data-xlabel="{{ . }}"{{ end }}{{ with .Get "ylabel" }} data-ylabel="{{ . }}"{{ end }}>
+  <div class="yt-pano-fig" hidden><svg{{ if not (.Get "options") }} role="img"{{ end }}></svg></div>
+  {{- with strings.TrimSpace .Inner }}
+  <figcaption>{{ . | $.Page.RenderString }}</figcaption>
+  {{- end }}
+</figure>
