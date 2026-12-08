@@ -1,0 +1,3 @@
+{{- /* 夜谈体：舞台提示，只写动作，一夜最多一两句。
+       {{< 旁白 >}}导师没去碰那枚硬币。{{< /旁白 >}}  括号自动加 */ -}}
+<p class="yt-stage">（{{ .Inner | strings.TrimSpace | .Page.RenderString }}）</p>

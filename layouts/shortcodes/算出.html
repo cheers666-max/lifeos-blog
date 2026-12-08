@@ -1,0 +1,4 @@
+{{- /* 夜谈体：跟着「可调」变化的结果。
+       {{< 算出 v="g" d="0" >}}251{{< /算出 >}}  v 是 front matter calc 里的名字或一个表达式；里面写默认值（不支持脚本时显示）
+       可选：d 小数位（默认 0），sep="true" 千分位，sign="true" 带正负号，tone="true" 正负上色 */ -}}
+{{- "" -}}<span class="yt-out" data-v="{{ .Get "v" }}" data-d="{{ .Get "d" | default "0" }}"{{ with .Get "sep" }} data-sep="{{ . }}"{{ end }}{{ with .Get "sign" }} data-sign="{{ . }}"{{ end }}{{ with .Get "tone" }} data-tone="{{ . }}"{{ end }}>{{ .Inner | strings.TrimSpace }}</span>

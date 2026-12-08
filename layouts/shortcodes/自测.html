@@ -1,0 +1,5 @@
+{{- /* 夜谈体：一道自测题，放在 {{< 夜末三问 >}} 里。{{< 自测 q="问题" >}}答案（Markdown）{{< /自测 >}} */ -}}
+<details class="yt-card">
+  <summary>{{ .Get "q" | .Page.RenderString }}</summary>
+  <div class="yt-card-a">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>
+</details>

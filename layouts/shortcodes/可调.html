@@ -1,0 +1,17 @@
+{{- /* 夜谈体：可以拖的数字。正文里的值由 front matter 的 calc 联动计算，配合 {{< 算出 >}} 使用。
+       行内：{{< 可调 name="lam" value="2.25" min="1" max="4" step="0.05" label="损失权重 λ" >}}
+       档位：{{< 可调 name="k" options="每天:252,每周:52,每月:12,每年:1" value="252" label="查看频率" >}}  渲染成一行滑块
+       不支持脚本时，只显示默认值 */ -}}
+{{- $name := .Get "name" -}}
+{{- $value := .Get "value" -}}
+{{- $label := .Get "label" | default $name -}}
+{{- with .Get "options" -}}
+{{- $cur := "" }}{{ range split . "," }}{{ $p := split . ":" }}{{ if eq (index $p 1) $value }}{{ $cur = index $p 0 }}{{ end }}{{ end -}}
+<span class="yt-knob" data-name="{{ $name }}" data-value="{{ $value }}" data-options="{{ . }}">
+  <span class="yt-knob-label">{{ $label }}</span>
+  <input type="range" min="0" step="1" aria-label="{{ $label }}" hidden>
+  <b class="yt-knob-out">{{ $cur }}</b>
+</span>
+{{- else -}}
+<span class="yt-var" data-name="{{ $name }}" data-value="{{ $value }}" data-min="{{ .Get "min" }}" data-max="{{ .Get "max" }}" data-step="{{ .Get "step" | default "1" }}" aria-label="{{ $label }}">{{ $value }}</span>
+{{- end -}}

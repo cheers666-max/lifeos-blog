@@ -4,7 +4,7 @@
    没填 book 时退回全站强调色 --accent。改版只改这一个文件。
    ═══════════════════════════════════════════════════════════════ */
 
-.yt-line, .yt-calc { --yt: var(--accent); --yt-soft: var(--accent-soft); }
+.yt-line, .yt-calc, .yt-guess, .yt-draw, .yt-quiz { --yt: var(--accent); --yt-soft: var(--accent-soft); }
 .yt-algo  { --yt: #1F5C45; --yt-soft: rgba(31, 92, 69, 0.07); }   /* 被讨厌的算法 · 林绿 */
 .yt-zilv  { --yt: #B4532A; --yt-soft: rgba(180, 83, 42, 0.07); }  /* 自律夜谈 · 陶土 */
 .yt-dushu { --yt: #2F5D7C; --yt-soft: rgba(47, 93, 124, 0.07); }  /* 读书夜谈 · 靛蓝 */
@@ -87,4 +87,158 @@
   .post-content .yt-line { grid-template-columns: 1fr; }
   .post-content .yt-who { line-height: 1.5; }
   .post-content .yt-answer .yt-say { padding-left: 0.7em; }
+}
+
+/* ═══ 夜谈交互组件：旁白、先猜、可调、先画、夜末三问 ═══
+   颜色同样跟随 book；不支持脚本时各组件退回静态样子。 */
+
+/* 旁白 */
+.post-content .yt-stage {
+  margin: 1.1em 0;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 0.95em;
+  color: var(--secondary);
+}
+
+/* 通用按钮 */
+.post-content .yt-guess button,
+.post-content .yt-draw button,
+.post-content .yt-quiz button {
+  font: inherit;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 0.35em 1em;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.post-content .yt-guess button:hover,
+.post-content .yt-draw button:hover,
+.post-content .yt-quiz button:hover { border-color: var(--yt); }
+.post-content .yt-guess button.on,
+.post-content .yt-quiz button.on { border-color: var(--yt); color: var(--yt); background: var(--yt-soft); }
+.post-content .yt-guess button:disabled { cursor: default; }
+.post-content .yt-guess-go,
+.post-content .yt-draw-go { background: var(--yt) !important; color: var(--theme) !important; border-color: var(--yt) !important; }
+.post-content :is(.yt-guess, .yt-draw, .yt-quiz) button:focus-visible,
+.post-content .yt-var:focus-visible,
+.post-content .yt-knob input:focus-visible { outline: 2px solid var(--yt, var(--accent)); outline-offset: 2px; }
+
+/* 先猜 */
+.post-content .yt-guess {
+  margin: 1.4em 0;
+  padding: 1em 1.1em;
+  border: 1.5px solid var(--yt);
+  border-radius: 12px;
+}
+.post-content .yt-guess-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0.4em; }
+.post-content .yt-guess-err, .post-content .yt-draw-err { min-height: 1.3em; margin: 0.2em 0; font-size: 0.88em; color: #b0412e; }
+.post-content .yt-guess-err:empty, .post-content .yt-draw-err:empty { display: none; }
+.post-content .yt-draw-btns { margin-top: 0.7em; }
+.post-content .yt-guess-ans { margin-top: 0.4em; }
+.post-content .yt-guess-ans summary { cursor: pointer; font-family: var(--font-hand); color: var(--yt); }
+.post-content .yt-guess.is-live .yt-guess-ans summary { display: none; }
+.post-content .yt-guess.is-live .yt-guess-ans:not(.show) { display: none; }
+.post-content .yt-guess-ans.show { animation: yt-in 0.35s ease; }
+.post-content .yt-guess-say { margin: 0.6em 0 0; }
+.post-content .yt-guess-more > :last-child { margin-bottom: 0; }
+.post-content .yt-meter {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 4.5em;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 0.9em;
+}
+.post-content .yt-meter i { height: 12px; border-radius: 6px; background: var(--border); overflow: hidden; }
+.post-content .yt-meter b { display: block; height: 100%; border-radius: 6px; background: var(--yt); }
+.post-content .yt-meter.is-you b { background: var(--secondary); }
+.post-content .yt-meter em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 可调 / 算出 */
+.post-content .yt-var { font-weight: 700; white-space: nowrap; }
+.post-content .yt-var.is-live {
+  color: var(--yt, var(--accent));
+  border-bottom: 2px dotted var(--yt, var(--accent));
+  padding: 0 2px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.post-content .yt-var.is-live::before { content: "‹"; opacity: 0.5; margin-right: 1px; }
+.post-content .yt-var.is-live::after { content: "›"; opacity: 0.5; margin-left: 1px; }
+.post-content .yt-var.is-drag { background: var(--yt-soft, var(--accent-soft)); border-radius: 4px; }
+.post-content .yt-out { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--yt, var(--accent)); }
+.post-content .yt-out.is-neg { color: #b0412e; }
+.post-content .yt-out.is-pos { color: #2f6b3f; }
+[data-theme="dark"] .post-content .yt-out.is-neg { color: #f08a78; }
+[data-theme="dark"] .post-content .yt-out.is-pos { color: #86c99a; }
+.post-content .yt-knob {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3.5em;
+  align-items: center;
+  gap: 12px;
+  margin: 0.2em 0 0.6em;
+}
+.post-content .yt-knob:not(.is-live) { grid-template-columns: auto auto; justify-content: start; }
+.post-content .yt-knob-label { color: var(--secondary); font-size: 0.92em; }
+.post-content .yt-knob input { width: 100%; height: 44px; margin: 0; accent-color: var(--yt, var(--accent)); }
+.post-content .yt-knob-out { color: var(--yt, var(--accent)); text-align: right; white-space: nowrap; }
+
+/* 先画 */
+.post-content .yt-draw { margin: 1.4em 0; padding: 1em 1.1em; border: 1.5px solid var(--yt); border-radius: 12px; }
+.post-content .yt-draw-fig {
+  position: relative;
+  height: 280px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--entry);
+  touch-action: none;
+  cursor: crosshair;
+}
+.post-content .yt-draw-fig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.post-content .yt-draw .grid { stroke: var(--border); }
+.post-content .yt-draw .tick { font-size: 12px; fill: var(--secondary); }
+.post-content .yt-draw .mine { fill: none; stroke: var(--secondary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.post-content .yt-draw .mine.is-dim { stroke-dasharray: 6 5; }
+.post-content .yt-draw .truth { fill: none; stroke: var(--yt); stroke-width: 3.5; }
+.post-content .yt-draw .dot-truth { fill: var(--yt); }
+.post-content .yt-draw .dot-mine { fill: var(--secondary); }
+.post-content .yt-draw .lab-truth { font-size: 13px; fill: var(--yt); }
+.post-content .yt-draw .lab-mine { font-size: 13px; fill: var(--secondary); }
+.post-content .yt-draw-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.post-content .yt-draw.is-live .yt-draw-ans:not(.show) { display: none; }
+.post-content .yt-draw-ans { margin-top: 0.8em; }
+.post-content .yt-draw-ans.show { animation: yt-in 0.35s ease; }
+.post-content .yt-draw-verdict { font-weight: 700; color: var(--primary); }
+.post-content .yt-draw-verdict:empty { display: none; }
+.post-content .yt-draw-ans > :last-child { margin-bottom: 0; }
+
+/* 夜末三问 */
+.post-content .yt-quiz { margin: 2em 0 1.4em; padding: 1em 1.1em; border: 1.5px dashed var(--yt); border-radius: 12px; background: var(--yt-soft); }
+.post-content .yt-quiz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em; margin-bottom: 0.6em; font-size: 0.9em; color: var(--secondary); }
+.post-content .yt-quiz-list { display: grid; gap: 10px; }
+.post-content .yt-card { border: 1px solid var(--border); border-radius: 10px; background: var(--entry); padding: 0.7em 0.9em; }
+.post-content .yt-card summary { cursor: pointer; font-family: var(--font-hand); font-size: 1.05em; color: var(--primary); }
+.post-content .yt-card summary::marker { color: var(--yt); }
+.post-content .yt-card-a { margin-top: 0.6em; padding-top: 0.6em; border-top: 1px dashed var(--border); }
+.post-content .yt-card-a > p:last-of-type { margin-bottom: 0; }
+.post-content .yt-card-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.7em; }
+.post-content .yt-card-row button { font-size: 0.92rem; }
+.post-content .yt-quiz-score { margin: 0.7em 0 0; font-size: 0.88em; color: var(--secondary); }
+.post-content .yt-quiz-score:empty { display: none; }
+
+@keyframes yt-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .post-content .yt-guess-ans.show, .post-content .yt-draw-ans.show { animation: none; }
+}
+@media (max-width: 520px) {
+  .post-content .yt-knob { grid-template-columns: minmax(0, 1fr) 3.5em; }
+  .post-content .yt-knob-label { grid-column: 1 / 3; }
+  .post-content .yt-draw-fig { height: 240px; }
+  .post-content .yt-meter { grid-template-columns: 4.2em minmax(0, 1fr) 4em; }
 }

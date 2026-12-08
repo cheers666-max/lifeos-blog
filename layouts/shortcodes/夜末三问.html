@@ -1,0 +1,9 @@
+{{- /* 夜谈体：文末自测。里面放几个 {{< 自测 >}}，每夜一题，问「为什么」。
+       {{< 夜末三问 >}} {{< 自测 q="问题" >}}答案{{< /自测 >}} … {{< /夜末三问 >}}
+       读者自评的结果只存在自己浏览器里，没想起来的下次排在前面 */ -}}
+{{- $book := .Page.Params.book -}}
+<section class="yt-quiz{{ with $book }} yt-{{ . }}{{ end }}" data-key="{{ .Page.RelPermalink }}">
+  <div class="yt-quiz-head"><span class="yt-calc-tag">夜末三问</span><span>合上之前自己答一遍，答完再点开对照</span></div>
+  <div class="yt-quiz-list">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>
+  <p class="yt-quiz-score" aria-live="polite"></p>
+</section>
