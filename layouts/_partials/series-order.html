@@ -1,0 +1,18 @@
+{{- /* 一个系列的阅读顺序。输入：文章集合；输出：排好序的文章集合。
+       每篇都有序号（书系用 night，其他系列用 series_order）就按序号排，否则按发布日期正序。
+       系列页、首页书架、文章底部的上一篇/下一篇都用这一份顺序。 */ -}}
+{{- $pages := . -}}
+{{- $keyed := slice -}}
+{{- $all := true -}}
+{{- range $pages -}}
+  {{- $n := .Params.night | default .Params.series_order -}}
+  {{- if not $n }}{{ $all = false }}{{ end -}}
+  {{- $keyed = $keyed | append (dict "n" (int ($n | default 0)) "p" .) -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- if $all -}}
+  {{- range sort $keyed "n" "asc" }}{{ $out = $out | append .p }}{{ end -}}
+{{- else -}}
+  {{- $out = $pages.ByDate -}}
+{{- end -}}
+{{- return $out -}}

@@ -16,7 +16,8 @@
     <h1 class="hero-title">{{ replaceRE `，([^，]+)$` `，<br><span class="marker">$1</span>` .Title | safeHTML }}</h1>
     {{- with $cfg.lead }}<p class="hero-lead">{{ . }}</p>{{ end }}
     <div class="hero-links">
-      <a class="hero-cta" href="{{ "about/" | relLangURL }}">关于我 →</a>
+      <a class="hero-cta" href="{{ "start/" | relLangURL }}">从这里开始 →</a>
+      <a class="hero-sub" href="{{ "about/" | relLangURL }}">关于我</a>
       {{ partial "social_icons.html" . }}
     </div>
   </div>

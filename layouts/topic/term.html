@@ -10,9 +10,52 @@
   {{- with .Params.redline }}<p class="topic-redline"><b>边界</b>{{ . }}</p>{{ end }}
 </header>
 
-{{- with $posts }}
+{{- /* 这个方块的文章分两种：属于某个系列的，按系列收成「阅读路线」，系列内按夜序；不属于系列的，列在「单篇」。
+       同一篇只出现一次，不再按日期平铺一遍。路线的先后：最近有更新的系列排前面。 */ -}}
+{{- $routes := slice }}{{ $singles := slice }}{{ $seen := slice }}
+{{- range $posts }}
+  {{- with .GetTerms "series" }}
+    {{- $t := index . 0 }}
+    {{- if not (in $seen $t.RelPermalink) }}
+      {{- $seen = $seen | append $t.RelPermalink }}
+      {{- $mine := where $t.Pages "Params.topic" $.Data.Term }}
+      {{- $routes = $routes | append (dict "term" $t "list" (partial "series-order.html" $mine) "latest" (index $mine.ByDate.Reverse 0).Date) }}
+    {{- end }}
+  {{- else }}
+    {{- $singles = $singles | append . }}
+  {{- end }}
+{{- end }}
+
+{{- with .Content }}
+<div class="topic-intro md-content post-content">{{ . }}</div>
+{{- end }}
+
+{{- with $routes }}
+<section class="topic-routes tp" style="{{ partial "topic-style.html" $ | safeCSS }}">
+  <h2 class="block-title">按路线读</h2>
+  <div class="route-grid">
+    {{- range sort . "latest" "desc" }}
+    {{- $book := (index .list 0).Params.book }}
+    {{- $unit := cond (ne $book nil) "夜" "篇" }}
+    <article class="route-card">
+      <header>
+        <p class="tile-label">{{ len .list }} {{ $unit }}{{ with $book }} · 夜谈书系{{ end }}</p>
+        <h3><a href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}</a></h3>
+        {{- with .term.Description }}<p class="route-desc">{{ . }}</p>{{ end }}
+      </header>
+      <ol class="route-steps">
+        {{- range .list }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ol>
+      <a class="route-go" href="{{ (index .list 0).RelPermalink }}">从第一{{ $unit }}开始 →</a>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- with $singles }}
 <section class="posts-block">
-  <h2 class="block-title">已经聊过的</h2>
+  <h2 class="block-title">{{ if $routes }}单篇{{ else }}已经聊过的{{ end }}</h2>
   <ul class="post-rows">{{ range . }}{{ partial "post-row.html" . }}{{ end }}</ul>
 </section>
 {{- end }}

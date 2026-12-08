@@ -1,0 +1,24 @@
+{{- define "main" }}
+{{- $list := partial "series-order.html" .Pages }}
+{{- $first := index $list 0 }}
+{{- $book := index $first.Params "book" }}
+{{- $unit := cond (ne $book nil) "夜" "篇" }}
+<div class="page-shell">
+<header class="page-header series-head">
+  <p class="tile-label">系列 · 共 {{ len $list }} {{ $unit }}</p>
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+  <a class="hero-cta" href="{{ $first.RelPermalink }}">从第一{{ $unit }}开始读 →</a>
+</header>
+<ol class="series-toc">
+  {{- range $k, $p := $list }}
+  <li>
+    <a href="{{ $p.RelPermalink }}">
+      <span class="series-no">{{ printf "%02d" (add $k 1) }}</span>
+      <span class="series-text"><b>{{ $p.Title }}</b><small>{{ $p.Summary | plainify | htmlUnescape | truncate 90 }}</small></span>
+    </a>
+  </li>
+  {{- end }}
+</ol>
+</div>
+{{- end }}

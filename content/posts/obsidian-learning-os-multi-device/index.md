@@ -6,6 +6,7 @@ summary: "一个私有 Git 远端当唯一共享源:同步边界、并发写入�
 tags: ["Obsidian", "Git", "多设备同步", "知识管理", "Learning OS"]
 categories: ["技术"]
 series: ["Obsidian Learning OS"]
+series_order: 5
 mermaid: true
 ShowToc: true
 TocOpen: true

@@ -9,7 +9,7 @@
     <header class="post-header">
       {{ partial "breadcrumbs.html" . }}
       {{- if .Params.topic }}
-      <p class="post-kicker">{{ partial "topic-chip.html" . }}{{ with .Params.book }}{{ range site.Params.homeBento.books }}{{ if eq .key $.Params.book }}<span class="kicker-book">{{ .name }}{{ with $.Params.night }} #{{ printf "%02d" . }}{{ end }}</span>{{ end }}{{ end }}{{ end }}</p>
+      <p class="post-kicker">{{ partial "topic-chip.html" . }}{{ with .Params.book }}{{ range site.Params.homeBento.books }}{{ if eq .key $.Params.book }}{{ $label := printf "%s%s" .name (cond (ne $.Params.night nil) (printf " #%02d" (int ($.Params.night | default 0))) "") }}{{ with $.GetTerms "series" }}<a class="kicker-book" href="{{ (index . 0).RelPermalink }}">{{ $label }}</a>{{ else }}<span class="kicker-book">{{ $label }}</span>{{ end }}{{ end }}{{ end }}{{ end }}</p>
       {{- end }}
       <h1 class="post-title entry-hint-parent">
         {{ .Title }}
@@ -63,7 +63,10 @@
         <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
       </ul>
-      {{- if (.Param "ShowPostNavLinks") }}
+      {{- /* 有系列的文章按系列顺序翻页；其他文章沿用按日期的上一篇 / 下一篇 */ -}}
+      {{- if .Params.series }}
+      {{- partial "series-nav.html" . }}
+      {{- else if (.Param "ShowPostNavLinks") }}
       {{- partial "post_nav_links.html" . }}
       {{- end }}
       {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}

@@ -24,4 +24,4 @@
 
 ## 开始了解
 
-[查看人生系统]({{< relref "explore/system" >}}) · [选择入门路线]({{< relref "start" >}})
+[查看人生系统]({{< relref "topic/growth" >}}) · [选择入门路线]({{< relref "start" >}})

@@ -6,6 +6,7 @@ summary: "四层骨架 + 五条约束:结构可以照抄,约束必须理解—�
 tags: ["Obsidian", "AI Agent", "系统设计", "知识管理", "Learning OS"]
 categories: ["技术"]
 series: ["Obsidian Learning OS"]
+series_order: 4
 mermaid: true
 ShowToc: true
 TocOpen: true

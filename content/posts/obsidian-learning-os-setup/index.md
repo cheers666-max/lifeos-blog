@@ -6,6 +6,7 @@ summary: "Obsidian + Agent + Markdown + Git 四件套的完整设置:目录结�
 tags: ["Obsidian", "AI Agent", "知识管理", "Markdown", "Git", "Learning OS"]
 categories: ["技术"]
 series: ["Obsidian Learning OS"]
+series_order: 2
 mermaid: true
 ShowToc: true
 TocOpen: true

@@ -9,8 +9,7 @@
 {{- $ranked := slice }}
 {{- range .Data.Terms }}
   {{- $pages := .Pages }}
-  {{- $explicit := where $pages "Params.series_order" "!=" nil }}
-  {{- $reading := cond (eq (len $explicit) (len $pages)) (sort $pages "Params.series_order" "asc") (sort $pages "Date" "asc") }}
+  {{- $reading := partial "series-order.html" $pages }}
   {{- $coverPage := index $reading 0 }}
   {{- range $reading }}{{ if and (eq $coverPage (index $reading 0)) .Params.cover.image (not (index $reading 0).Params.cover.image) }}{{ $coverPage = . }}{{ end }}{{ end }}
   {{- $ranked = $ranked | append (dict "term" .Page "pages" $pages "first" (index $reading 0) "cover" $coverPage "latest" (index (sort $pages "Date" "desc") 0)) }}

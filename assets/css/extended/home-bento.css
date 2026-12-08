@@ -225,3 +225,5 @@ a.tile:hover,
 }
 .post-entry:hover { transform: translateY(-2px); border-color: var(--tertiary); }
 .post-entry .entry-header h2 { font-size: 1.45rem; line-height: 1.4; }
+.hero-sub { color: var(--secondary); text-decoration: none; border-bottom: 1px dashed currentColor; font-size: 0.95em; }
+.hero-sub:hover { color: var(--primary); }

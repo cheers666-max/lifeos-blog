@@ -7,6 +7,21 @@
 
 {{- with .Content }}<div class="post-content md-content">{{ . }}</div>{{- end }}
 
+{{- with .RegularPages }}
+<section class="link-group">
+  <h2 class="block-title">项目说明</h2>
+  <p class="link-group-desc">站内写过完整说明的项目：要解决什么问题、怎么搭的、现在跑成什么样。</p>
+  <ul class="link-list">
+    {{- range .ByDate.Reverse }}
+    <li class="link-item">
+      <a class="link-name" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Description }}<p class="link-note">{{ . }}</p>{{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
 {{- range hugo.Data.projects }}
 {{- if .items }}
 <section class="link-group">

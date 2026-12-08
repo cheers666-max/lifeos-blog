@@ -11,7 +11,9 @@ class Links(HTMLParser):
         for key, value in attrs:
             if (tag in ('a', 'link') and key == 'href') or (tag in ('img', 'script') and key == 'src'):
                 self.urls.append(value)
-paths = ['', 'start', 'explore', 'explore/system', 'explore/learning', 'explore/engineering', 'explore/digital', 'explore/experiments', 'explore/projects', 'guides/digital-life', 'projects/lifeos', 'projects/learning-os', 'projects/task-center', 'about']
+paths = ['', 'start', 'topic', 'topic/ai', 'topic/growth', 'series', 'projects', 'projects/digital', 'guides/digital-life', 'projects/lifeos', 'projects/learning-os', 'projects/task-center', 'about',
+         # 2026-12 并入主题后的旧网址：现在是跳转页，必须还在
+         'explore', 'explore/system', 'explore/learning', 'explore/engineering', 'explore/digital', 'explore/experiments', 'explore/projects', 'categories', 'categories/技术', 'categories/思考', 'categories/生活']
 errors = []
 for path in paths:
     page = root / path / 'index.html'
@@ -19,7 +21,8 @@ for path in paths:
     parser = Links(); parser.feed(page.read_text())
     for href in parser.urls:
         url = urlsplit(href)
-        if url.scheme and url.netloc != 'cheers666-max.github.io':
+        # 同域名下别的仓库的 Pages（如 /genspark-ppt-demo/）也算站外
+        if url.scheme and (url.netloc != 'cheers666-max.github.io' or not url.path.startswith('/lifeos-blog/')):
             continue
         if not url.path:
             continue

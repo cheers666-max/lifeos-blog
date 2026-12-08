@@ -1,5 +1,12 @@
 {{- define "main" }}
 <div class="not-found">
   <h1>{{ "404" }}</h1>
+  <p class="not-found-hint">这一页不在了，可能是搬家了。</p>
+  <p class="not-found-links">
+    <a href="{{ "" | relLangURL }}">回首页</a> ·
+    <a href="{{ "start/" | relLangURL }}">从这里开始</a> ·
+    <a href="{{ "topic/" | relLangURL }}">按主题找</a> ·
+    <a href="{{ "search/" | relLangURL }}">搜索</a>
+  </p>
 </div>
 {{- end }}

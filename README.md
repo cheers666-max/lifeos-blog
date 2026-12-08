@@ -13,7 +13,9 @@ hugo --destination /tmp/lifeos-build
 python3 scripts/check-portal.py /tmp/lifeos-build
 ```
 
-首页由 layouts/index.html 构建，领域入口定义在 data/lifeos.json。文章继续存放在 content/posts，保持原 URL。新内容入口为 content/start、content/explore、content/guides、content/projects。
+首页由 layouts/index.html 构建。找文章有三个维度：主题（content/topic，写什么）、系列（series，按什么顺序读）、标签（tags，查词）。文章存放在 content/posts，保持原 URL。其他入口：content/start（新访客路线）、content/projects（项目说明与数字生活）、content/guides（手册）。
+
+2026-12：旧门户「探索」（content/explore、data/lifeos.json）和「分类」（categories）已并入主题页，旧网址都用 aliases 跳到新位置，见 `docs/reviews/2026-12-08-pstack-review/README.md`。
 
 公开内容只收录经过编辑的文章与方法，不自动镜像私人 Notion 数据。项目页区分规划、试用与验证状态。
 
@@ -26,7 +28,7 @@ python3 scripts/check-portal.py /tmp/lifeos-build
 
 ## 数字生活：嵌入已有资源分享社
 
-`/explore/digital/` 通过 iframe 直接嵌入 `https://share.cokelink.com/`，复用原项目的界面、搜索、归档与内容维护。LifeOS 不再存储、选编或复制归档条目；`data/digital.json` 仅保留原站、频道地址和站内实践文章入口。
+`/projects/digital/`（原 `/explore/digital/`，已加跳转）通过 iframe 直接嵌入 `https://share.cokelink.com/`，复用原项目的界面、搜索、归档与内容维护。LifeOS 不再存储、选编或复制归档条目；`data/digital.json` 仅保留原站、频道地址和站内实践文章入口。
 
 原入门手册仍位于 `/guides/digital-life/`。嵌入区提供新窗口打开入口，方便独立浏览或在嵌入加载失败时使用。
 

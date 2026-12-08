@@ -223,3 +223,50 @@
   .topic-hero { padding: 1.2rem 1.1rem 1.1rem; }
   .topic-title { font-size: 2rem; }
 }
+
+/* 文章页眉的书系名：可点回系列目录 */
+a.kicker-book { text-decoration: none; border-bottom: 1px dashed currentColor; }
+a.kicker-book:hover { color: var(--primary); }
+
+/* 系列导航（文章底部）：只在同一系列里翻页 */
+.series-nav { margin: 1.6em 0 1em; padding: 0.9em 1em; border: 1.5px solid var(--border); border-radius: 12px; }
+.series-nav-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em; margin: 0 0 0.7em; font-family: var(--font-hand); }
+.series-nav-head a { color: var(--primary); text-decoration: none; font-size: 1.05em; }
+.series-nav-head small { color: var(--secondary); }
+.series-nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.series-nav-links a { display: block; padding: 0.6em 0.8em; border-radius: 10px; background: var(--entry); color: var(--primary); text-decoration: none; line-height: 1.45; }
+.series-nav-links a:hover { outline: 1.5px solid var(--tertiary); }
+.series-nav-links a span { display: block; font-size: 0.85em; color: var(--secondary); }
+.series-nav-links .next { text-align: right; }
+@media (max-width: 560px) { .series-nav-links { grid-template-columns: 1fr; } .series-nav-links .is-empty { display: none; } }
+
+/* 系列目录页：正序、带序号 */
+.series-head .hero-cta { display: inline-block; margin-top: 0.8em; }
+.series-toc { list-style: none; margin: 1.4em 0 2em; padding: 0; display: grid; gap: 10px; }
+.series-toc a { display: flex; gap: 14px; align-items: flex-start; padding: 0.8em 1em; border: 1px solid var(--border); border-radius: 12px; color: var(--primary); text-decoration: none; }
+.series-toc a:hover { border-color: var(--tertiary); }
+.series-no { font-family: var(--font-hand); font-size: 1.3em; color: var(--secondary); min-width: 1.8em; }
+.series-text b { display: block; font-weight: 600; }
+.series-text small { display: block; margin-top: 0.2em; color: var(--secondary); font-size: 0.88em; line-height: 1.5; }
+
+/* 主题页「从哪读起」：原「探索」各领域的导读 */
+.topic-start { margin: 1.6em 0; }
+.topic-start > p, .topic-start li { line-height: 1.8; }
+
+/* 主题页：阅读路线卡片（一个系列一张） */
+.topic-intro { margin: 1.4em 0 0.4em; }
+.topic-intro > p { line-height: 1.85; }
+.topic-routes { margin: 1.6em 0; }
+.route-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.route-card { display: flex; flex-direction: column; padding: 1em 1.1em; border: 1.5px solid var(--border); border-radius: 14px; background: var(--entry); }
+.route-card h3 { margin: 0.15em 0 0.3em; font-size: 1.15em; }
+.route-card h3 a { color: var(--primary); text-decoration: none; }
+.route-card h3 a:hover { text-decoration: underline; }
+.route-desc { margin: 0 0 0.6em; color: var(--secondary); font-size: 0.9em; line-height: 1.6; }
+.route-steps { margin: 0 0 0.8em; padding-left: 1.4em; font-size: 0.92em; line-height: 1.6; }
+.route-steps li { margin: 0.25em 0; }
+.route-steps li::marker { color: var(--tpc, var(--secondary)); font-weight: 700; }
+.route-steps a { color: var(--primary); text-decoration: none; }
+.route-steps a:hover { text-decoration: underline; }
+.route-go { margin-top: auto; align-self: flex-start; font-family: var(--font-hand); color: var(--tpc, var(--primary)); text-decoration: none; }
+.route-go:hover { text-decoration: underline; }

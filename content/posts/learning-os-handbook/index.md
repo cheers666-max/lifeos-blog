@@ -6,6 +6,7 @@ summary: "跟着走一遍完整的四十分钟学习会话:开场→建会话→
 tags: ["Obsidian", "AI Agent", "学习方法", "工作流", "Learning OS"]
 categories: ["技术"]
 series: ["Obsidian Learning OS"]
+series_order: 3
 ShowToc: true
 TocOpen: true
 cover:

@@ -6,6 +6,7 @@ summary: "AI 当教练、Obsidian 当长期记忆、Markdown 当协议:目标→
 tags: ["Obsidian", "AI Agent", "学习方法", "知识管理", "Learning OS"]
 categories: ["技术"]
 series: ["Obsidian Learning OS"]
+series_order: 1
 mermaid: true
 ShowToc: true
 TocOpen: true

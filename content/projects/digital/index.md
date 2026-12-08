@@ -5,4 +5,5 @@ summary: AI Native 资源分享社的完整频道归档，以及数字生活实�
 layout: digital
 hideMeta: true
 ShowPostNavLinks: false
+aliases: ["/explore/digital/"]
 ---

@@ -1,0 +1,22 @@
+{{- /* 文章底部的系列导航：同一系列里的上一篇 / 目录 / 下一篇。
+       没有下一篇时不借用别的系列的文章，只给回目录的链接。输入：文章页 */ -}}
+{{- with .GetTerms "series" }}
+{{- $term := index . 0 }}
+{{- $list := partial "series-order.html" $term.Pages }}
+{{- $i := -1 }}{{ range $k, $p := $list }}{{ if eq $p $ }}{{ $i = $k }}{{ end }}{{ end }}
+{{- $isBook := $.Params.book }}
+{{- $unit := cond (ne $isBook nil) "夜" "篇" }}
+<nav class="series-nav" aria-label="{{ $term.LinkTitle }} 系列导航">
+  <p class="series-nav-head"><a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a><small>第 {{ add $i 1 }} {{ $unit }} / 共 {{ len $list }} {{ $unit }}</small></p>
+  <div class="series-nav-links">
+    {{- if gt $i 0 }}{{ with index $list (sub $i 1) }}
+    <a class="prev" href="{{ .RelPermalink }}"><span>← 上一{{ $unit }}</span>{{ .Title }}</a>
+    {{- end }}{{ else }}<span class="prev is-empty"></span>{{ end }}
+    {{- if lt (add $i 1) (len $list) }}{{ with index $list (add $i 1) }}
+    <a class="next" href="{{ .RelPermalink }}"><span>下一{{ $unit }} →</span>{{ .Title }}</a>
+    {{- end }}{{ else }}
+    <a class="next is-last" href="{{ $term.RelPermalink }}"><span>这是目前最新的一{{ $unit }}</span>回到「{{ $term.LinkTitle }}」目录</a>
+    {{- end }}
+  </div>
+</nav>
+{{- end }}

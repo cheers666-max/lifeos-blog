@@ -17,6 +17,6 @@
 
 已整理五篇公开文章，覆盖系统思路、环境配置、完整学习会话、架构约束和多设备管理。
 
-[按顺序阅读五篇文章]({{< relref "explore/learning" >}})
+[按顺序阅读五篇文章]({{< relref "topic/growth" >}})
 
 [直接开始一次学习会话]({{< relref "posts/learning-os-handbook" >}})

@@ -28,13 +28,13 @@ menu:
       name: 主题
       url: /topic/
       weight: 1
-    - identifier: posts
-      name: 文章
-      url: /posts/
-      weight: 2
     - identifier: series
       name: 系列
       url: /series/
+      weight: 2
+    - identifier: posts
+      name: 文章
+      url: /posts/
       weight: 3
     - identifier: projects
       name: 项目
@@ -111,7 +111,7 @@ params:
     heroAlt: "西高地小狗叼着篮子在大厨和厨房之间来回跑"
     # Now 格子：手动更新，写正在做的三件事
     nowUpdated: "2026-11"
-    # 三个夜谈书系：首页书架格子按这个顺序；series 填对应的系列名（有文章后才会链接过去）
+    # 四个夜谈书系：首页书架格子按这个顺序；series 填对应的系列名（有文章后才会链接过去）
     books:
       - key: algo
         name: 被讨厌的算法
@@ -168,7 +168,6 @@ permalinks:
 
 # Taxonomies
 taxonomies:
-  category: categories
   tag: tags
   series: series
   topic: topic

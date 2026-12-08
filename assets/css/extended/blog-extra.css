@@ -945,3 +945,5 @@ body:has(.page-shell) {
   margin: 0;
   color: inherit;
 }
+.not-found-hint { color: var(--secondary); margin-top: 0.4em; }
+.not-found-links a { color: var(--primary); }

@@ -35,7 +35,6 @@ date: "<YYYY-MM-DD>"
 description: "<one-line summary for SEO and previews>"
 summary: "<slightly longer summary for listing pages>"
 tags: ["tag1", "tag2"]
-categories: ["<技术|思考|阅读|生活|产品>"]
 series: []
 ShowToc: true
 TocOpen: false
