@@ -24,6 +24,21 @@
 </section>
 {{- end }}
 
+{{- with index site.Data.reading .Data.Term }}
+<section class="topic-reading tp" style="{{ partial "topic-style.html" $ | safeCSS }}">
+  <h2 class="block-title">延伸阅读</h2>
+  {{- with .source }}<p class="topic-reading-src">选自 <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>，只收讲机制的文章，一句话导读是我写的。</p>{{ end }}
+  {{- range .groups }}
+  <h3>{{ .name }}</h3>
+  <ul>
+    {{- range .items }}
+    <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ with .note }}<span>{{ . }}</span>{{ end }}</li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>
+{{- end }}
+
 {{- with site.GetPage "/topic" }}
 <nav class="topic-others" aria-label="其他主题">
   {{- range .Pages.ByWeight }}{{ if ne .RelPermalink $.RelPermalink }}

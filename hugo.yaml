@@ -123,6 +123,10 @@ params:
       - key: dushu
         name: 读书夜谈
         color: "#2F5D7C"
+      - key: caijing
+        name: 财经夜谈
+        series: 财经夜谈
+        color: "#8A5A12"
     now:
       - label: 在训
         text: 教 Qwen 系模型把一份 PPT 从头生成出来

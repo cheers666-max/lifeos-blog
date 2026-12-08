@@ -5,7 +5,7 @@ title: "<书系名> #NN：<一个问题>"
 date: {{ .Date }}
 draft: true
 topic: ai         # ai | growth | finance | eng | product | health
-book: algo        # algo 被讨厌的算法 | zilv 自律夜谈 | dushu 读书夜谈
+book: algo        # algo 被讨厌的算法 | zilv 自律夜谈 | dushu 读书夜谈 | caijing 财经夜谈
 night: 1          # 书系序号，与标题 #NN 一致
 status: writing   # writing | done | revising
 description: ""   # 今晚聊什么 → 最后算出/落到什么，带一个关键数字

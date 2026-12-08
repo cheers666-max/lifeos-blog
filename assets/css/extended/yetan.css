@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    夜谈体组件：{{< 问 >}} {{< 答 >}} {{< 算给你看 >}}
-   书系色由 front matter 的 book 决定（yt-algo / yt-zilv / yt-dushu），
+   书系色由 front matter 的 book 决定（yt-algo / yt-zilv / yt-dushu / yt-caijing），
    没填 book 时退回全站强调色 --accent。改版只改这一个文件。
    ═══════════════════════════════════════════════════════════════ */
 
@@ -8,9 +8,11 @@
 .yt-algo  { --yt: #1F5C45; --yt-soft: rgba(31, 92, 69, 0.07); }   /* 被讨厌的算法 · 林绿 */
 .yt-zilv  { --yt: #B4532A; --yt-soft: rgba(180, 83, 42, 0.07); }  /* 自律夜谈 · 陶土 */
 .yt-dushu { --yt: #2F5D7C; --yt-soft: rgba(47, 93, 124, 0.07); }  /* 读书夜谈 · 靛蓝 */
+.yt-caijing { --yt: #8A5A12; --yt-soft: rgba(138, 90, 18, 0.07); } /* 财经夜谈 · 琥珀 */
 [data-theme="dark"] .yt-algo  { --yt: #74C29F; --yt-soft: rgba(116, 194, 159, 0.10); }
 [data-theme="dark"] .yt-zilv  { --yt: #F0874F; --yt-soft: rgba(240, 135, 79, 0.10); }
 [data-theme="dark"] .yt-dushu { --yt: #7FB3D9; --yt-soft: rgba(127, 179, 217, 0.10); }
+[data-theme="dark"] .yt-caijing { --yt: #E0B35A; --yt-soft: rgba(224, 179, 90, 0.10); }
 
 /* ── 一问一答 ── */
 .post-content .yt-line {

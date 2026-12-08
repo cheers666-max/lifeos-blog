@@ -1,0 +1,74 @@
+# 财经方块的延伸阅读，按子主题分组，显示在 /topic/finance/ 页底部。
+# 来源：Wise Invest（wise-invest.org），2026-12-08 对照全站 148 篇正文后挑出讲机制的文章。
+# 只放标题和链接，一句话导读是自己写的；开户、入金、U 卡、邀请码、个股怎么买这类操作教程不收。
+source:
+  name: Wise Invest
+  url: https://www.wise-invest.org
+groups:
+  - name: 行为金融与投资基础
+    items:
+      - title: 纳瓦尔的杠杆是什么意思？劳动力、资本、代码与媒体怎么用
+        url: https://www.wise-invest.org/articles/naval-ravikant-types-of-leverage
+        note: 四种杠杆里，哪几种不需要别人点头
+      - title: 长期定投复利怎么算？本金、投入时点与收益情景实例
+        url: https://www.wise-invest.org/articles/dollar-cost-averaging-and-compound-growth
+        note: 定投的收益，主要取决于每笔钱在市场里待了多久
+      - title: 纳指和标普定投还是一次性买入？建仓时机与资金安排
+        url: https://www.wise-invest.org/articles/nasdaq-sp500-dca-vs-lump-sum
+        note: 「下一夜」要算的问题，先看别人怎么讲
+      - title: 纳指和标普历史回撤有多大？跌多少、多久才能回来
+        url: https://www.wise-invest.org/articles/nasdaq-sp500-historical-drawdowns
+        note: 用历史数据看「跌一半要翻倍才回本」
+  - name: 指数投资
+    items:
+      - title: ETF 是什么、怎么运作？基金份额与申购赎回机制
+        url: https://www.wise-invest.org/articles/how-etfs-work
+        note: 价格为什么能贴着净值走：做市商的申购赎回
+      - title: 为什么 ETF 收益和指数不一样？怎么核对账户回报
+        url: https://www.wise-invest.org/articles/etf-index-and-portfolio-returns
+        note: 费率、分红税和汇率，三处把收益吃掉一点
+      - title: QDII 限购和 ETF 溢价怎么看？买得到不等于值得买
+        url: https://www.wise-invest.org/articles/qdii-etf-premiums-and-net-asset-value
+        note: 溢价是你提前多付的钱，迟早要还回去
+      - title: 场内基金和场外基金有什么区别？怎么选
+        url: https://www.wise-invest.org/articles/exchange-traded-vs-off-exchange-funds
+        note: 同一个指数，两种买法的成交价和费用都不一样
+      - title: 纳指和标普 500 有什么区别？重叠持仓后该怎么选
+        url: https://www.wise-invest.org/articles/nasdaq-100-vs-sp500
+        note: 两只指数前几大持仓高度重合，同时买分散不了多少
+  - name: 宏观与利率
+    items:
+      - title: 美联储加息、降息如何影响美股、比特币与黄金？
+        url: https://www.wise-invest.org/articles/fed-interest-rates-stocks-bitcoin-gold
+        note: 利率通过贴现率和流动性两条路影响资产价格
+      - title: 2026 年 11 月美股科技股为什么大跌？AI 资本开支、利率与流动性复盘
+        url: https://www.wise-invest.org/articles/ai-stock-selloff-november-2026
+        note: 一次真实下跌的拆解，可以对照「短视损失厌恶」读
+  - name: 财报与产业
+    items:
+      - title: 一份美股财报怎么读？从营收、利润到现金流与公司指引
+        url: https://www.wise-invest.org/articles/how-to-read-earnings-reports
+        note: 三张表的阅读顺序
+      - title: 财报超预期是什么意思？为何业绩好，股价还会跌
+        url: https://www.wise-invest.org/articles/earnings-beats-expectations-and-guidance
+        note: 股价反映的是相对预期的变化，不是业绩本身
+      - title: 苹果股票回购如何影响 EPS？服务利润与税项拆解
+        url: https://www.wise-invest.org/articles/apple-stock-buybacks-and-eps
+        note: 利润不变，股数变少，每股收益照样涨
+      - title: 亚马逊财报怎么看？AWS 利润与自由现金流为什么不同步
+        url: https://www.wise-invest.org/articles/amazon-aws-profits-and-free-cash-flow
+        note: 利润和现金流为什么会分开走
+  - name: 稳定币与加密
+    items:
+      - title: USDT、USDC 和美元一样吗？稳定币、赎回与多链版本
+        url: https://www.wise-invest.org/articles/usdt-usdc-and-stablecoins-explained
+        note: 锚定靠的是储备资产和能不能赎回
+      - title: 加密货币市值和 FDV 怎么看？流通量、解锁与成交深度
+        url: https://www.wise-invest.org/articles/crypto-market-cap-and-liquidity
+        note: 未来解锁的代币，会稀释现在的持有人
+      - title: 买币和开合约有什么区别？现货、杠杆与强平入门
+        url: https://www.wise-invest.org/articles/crypto-spot-vs-futures-trading
+        note: 杠杆越高，离强平价越近，可以直接算出来
+      - title: 代币化美股是什么？和券商买到的真股票有何区别
+        url: https://www.wise-invest.org/articles/tokenized-stocks-vs-real-shares
+        note: 你拿到的是股票本身，还是一张欠条

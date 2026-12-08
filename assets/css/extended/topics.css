@@ -193,6 +193,25 @@
 .topic-next li { font-family: var(--font-hand); font-size: 1.05rem; color: var(--primary); }
 .topic-next li::marker { color: var(--tpc); }
 
+.topic-reading { margin: 0 0 2.6rem; }
+.topic-reading-src { font-size: 0.85rem; color: var(--secondary); margin: 0.2rem 0 0.6rem; }
+.topic-reading h3 {
+  margin: 1.2rem 0 0.35rem;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--tpc);
+}
+.topic-reading ul { list-style: none; margin: 0; padding: 0; }
+.topic-reading li {
+  padding: 0.45rem 0;
+  border-top: 1px dashed var(--border);
+  line-height: 1.55;
+}
+.topic-reading li:first-child { border-top: 0; }
+.topic-reading li a { color: var(--primary); }
+.topic-reading li a:hover { color: var(--tpc); }
+.topic-reading li span { display: block; font-size: 0.85rem; color: var(--secondary); }
+
 .topic-others { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem; }
 
 /* ── 响应式 ── */
