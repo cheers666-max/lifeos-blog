@@ -17,7 +17,7 @@
 
 {{- /* 夜谈体交互脚本：只在用到交互短代码的文章加载；calc 公式从 front matter 读。
        不放 footer：PaperMod 的 footer 用 partialCached，拿到的不是当前文章 */ -}}
-{{- if or (.HasShortcode "先猜") (.HasShortcode "可调") (.HasShortcode "算出") (.HasShortcode "先画") (.HasShortcode "全景") (.HasShortcode "夜末三问") }}
+{{- if or (.HasShortcode "先猜") (.HasShortcode "可调") (.HasShortcode "算出") (.HasShortcode "先画") (.HasShortcode "全景") (.HasShortcode "夜末三问") (.HasShortcode "图") }}
 {{- with .Params.calc }}<script type="application/json" id="yt-calc">{{ . | jsonify | safeJS }}</script>{{ end }}
 {{- $js := resources.Get "js/yetan.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

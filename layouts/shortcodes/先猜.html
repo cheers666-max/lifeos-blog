@@ -1,18 +1,25 @@
-{{- /* 夜谈体：先猜再看。读者先选一个数，再揭晓。
-       {{< 先猜 options="120,150,200,250" answer="251" unit="块" >}}揭晓后显示的话（Markdown，可省）{{< /先猜 >}}
+{{- /* 夜谈体：先猜再看。读者先放下一个猜测，再揭晓。
+       数轴：{{< 先猜 min="100" max="400" step="5" answer="251" unit=" 块" mark="225:只算 λ 是 225" >}}揭晓后显示的话（Markdown，可省）{{< /先猜 >}}
+       按钮：{{< 先猜 options="120,150,200,250" answer="251" unit="块" >}}…{{< /先猜 >}}，只在几个离散选项时用
+       mark 是揭晓后在数轴上额外标的点，「值:说明」，多个用逗号隔开
        可选：low="猜低时的话" high="猜高时的话" hit="猜中时的话"，可用 {guess} {answer} {diff} {unit}；tol 猜中容差（比例，默认 0.05）
        默认在揭晓前问一句「有多确定」（可不选），很确定却猜错时会多说一句；sure="false" 关掉
        不支持脚本时，退回成一个点开看答案的折叠框 */ -}}
 {{- $book := .Page.Params.book -}}
-{{- $opts := split (.Get "options") "," -}}
+{{- $opts := split (.Get "options" | default "") "," -}}
 {{- $unit := .Get "unit" | default "" -}}
 <div class="yt-guess{{ with $book }} yt-{{ . }}{{ end }}" data-answer="{{ .Get "answer" }}" data-unit="{{ $unit }}" data-tol="{{ .Get "tol" | default "0.05" }}"
   data-low="{{ .Get "low" | default "你猜了 {guess}{unit}，实际要 {answer}{unit}，差了 {diff}{unit}。" }}"
   data-high="{{ .Get "high" | default "你猜了 {guess}{unit}，实际只要 {answer}{unit}，比你想的少。" }}"
-  data-hit="{{ .Get "hit" | default "猜得很准，实际是 {answer}{unit}。" }}">
+  data-hit="{{ .Get "hit" | default "猜得很准，实际是 {answer}{unit}。" }}"
+  {{- with .Get "min" }} data-min="{{ . }}" data-max="{{ $.Get "max" }}" data-step="{{ $.Get "step" | default "1" }}" data-mark="{{ $.Get "mark" }}"{{ end }}>
+  {{- if .Get "min" }}
+  <div class="yt-guess-line" hidden><svg tabindex="0" role="slider" aria-label="你的猜测，{{ .Get "min" }} 到 {{ .Get "max" }}{{ $unit }}，可用方向键调整" aria-valuemin="{{ .Get "min" }}" aria-valuemax="{{ .Get "max" }}"></svg></div>
+  {{- else }}
   <div class="yt-guess-opts" role="group" aria-label="你的猜测" hidden>
     {{- range $opts }}<button type="button" data-v="{{ strings.TrimSpace . }}">{{ strings.TrimSpace . }}{{ $unit }}</button>{{ end -}}
   </div>
+  {{- end }}
   {{- if ne (.Get "sure") "false" }}
   <div class="yt-guess-sure" role="group" aria-label="你有多确定" hidden>
     <span>有多确定？</span><button type="button" data-c="0">瞎猜的</button><button type="button" data-c="1">有点把握</button><button type="button" data-c="2">很确定</button>
