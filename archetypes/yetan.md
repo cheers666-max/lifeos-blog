@@ -32,7 +32,7 @@ TocOpen: true
 {{< 问 >}}
 {{< /问 >}}
 
-{{< 先猜 options="" answer="" unit="" >}}
+{{< 先猜 min="" max="" step="1" answer="" unit="" >}}
 {{< /先猜 >}}
 
 {{< 算给你看 title="" result="" >}}

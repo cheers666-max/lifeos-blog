@@ -1,0 +1,13 @@
+{{- /* 夜谈体：交互图。kind 选图的种类，其余参数原样交给 assets/js/yetan.js 里登记的那种图。
+       {{< 图 kind="value-fn" >}}不支持脚本时显示的话（Markdown）{{< /图 >}}
+       现有的种类：
+         value-fn  前景理论感受曲线，拖 λ、α 看「亏 loss」镜像到哪；参数 lam al（共用状态名，默认 lam / al）loss（默认 100）
+         year-sim  一年账户模拟，按不同频率看的涨跌和累计感受；参数 lam mu（0.08）sigma（0.16）base（10000）
+       λ 这类名字和 {{< 可调 name=… >}} 共用，一处拖动，全页的图和数字一起变 */ -}}
+{{- $book := .Page.Params.book -}}
+{{- $p := dict -}}{{- range $k, $v := .Params }}{{ if ne $k "kind" }}{{ $p = merge $p (dict $k $v) }}{{ end }}{{ end -}}
+<figure class="yt-viz{{ with $book }} yt-{{ . }}{{ end }}" data-kind="{{ .Get "kind" }}" data-p="{{ $p | jsonify }}">
+  <div class="yt-viz-live" hidden></div>
+  {{- with strings.TrimSpace .Inner }}<div class="yt-viz-fallback">{{ . | $.Page.RenderString (dict "display" "block") }}</div>{{ end }}
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
