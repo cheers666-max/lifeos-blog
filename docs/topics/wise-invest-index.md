@@ -173,3 +173,28 @@
 - [复星证券星财富开户教程：材料、账户权限与免佣条件](https://www.wise-invest.org/articles/fosun-securities-account-opening)
 - [XeSIM X2 Pro 怎么安装 eSIM？购买、绑定与 STK 下载教程](https://www.wise-invest.org/articles/xesim-x2-pro-setup)
 - [giffgaff 怎么激活和保号？英国手机卡充值、漫游与短信教程](https://www.wise-invest.org/articles/giffgaff-activation-roaming-and-number-retention)
+
+## 素材改写分工（2026-12-08）
+
+★ 那 19 篇的正文已抓到主仓库根目录 `materials-wise/`（gitignore，只留本地，不上站）。原文只当素材：不搬句子，数字全部自己重算，文末注明出处链接。
+
+**写成财经夜谈（对应 /topic/finance/ 的「下一夜」清单）**
+
+| 夜 | 选题 | 主素材 |
+|---|---|---|
+| #02 ✍️ 草稿已写 | 定投还是一次性买入 | nasdaq-sp500-dca-vs-lump-sum、dollar-cost-averaging-and-compound-growth |
+| #03 ✍️ 草稿已写 | 跌 30% 要多久回本 | nasdaq-sp500-historical-drawdowns |
+| #04 ✍️ 草稿已写 | 管理费 0.5% 和 0.03%，三十年差多少 | etf-index-and-portfolio-returns、how-etfs-work |
+| #05 ✍️ 草稿已写 | QDII 溢价 5% 买进去，要涨多少才不亏 | qdii-etf-premiums-and-net-asset-value、exchange-traded-vs-off-exchange-funds |
+| #06 ✍️ 草稿已写 | 降息 0.25%，估值为什么变 | fed-interest-rates-stocks-bitcoin-gold、ai-stock-selloff-november-2026 |
+| #07 ✍️ 草稿已写 | 回购 5%，每股收益涨多少 | apple-stock-buybacks-and-eps、how-to-read-earnings-reports |
+| #08 ✍️ 草稿已写 | 稳定币的利息从哪来 | usdt-usdc-and-stablecoins-explained、crypto-market-cap-and-liquidity |
+| #09 ✍️ 草稿已写 | 10 倍杠杆跌多少被强平 | crypto-spot-vs-futures-trading |
+
+**写成短一点的原创笔记（不套夜谈体，一篇讲清一个概念）**
+
+- ✍️ 草稿已写（`posts/finance-note-nasdaq-sp500-overlap`）纳指 100 和标普 500 的重叠持仓：nasdaq-100-vs-sp500
+- ✍️ 草稿已写（`posts/finance-note-earnings-beat-falls`）财报「超预期」为什么还会跌：earnings-beats-expectations-and-guidance
+- ✍️ 草稿已写（`posts/finance-note-profit-vs-fcf`）利润和自由现金流为什么不同步（亚马逊）：amazon-aws-profits-and-free-cash-flow
+- ✍️ 草稿已写（`posts/finance-note-tokenized-stocks`）代币化股票和真股票差在哪：tokenized-stocks-vs-real-shares
+- ✍️ 草稿已写（`posts/finance-note-naval-leverage`）纳瓦尔的四种杠杆：naval-ravikant-types-of-leverage

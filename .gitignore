@@ -27,3 +27,6 @@ Thumbs.db
 
 # 品牌方案页含 Notion 私人数据，只留本地
 docs/brand/*.html
+
+# Wise Invest 抓下来的原文素材，只留本地，不转载
+/materials-wise/
