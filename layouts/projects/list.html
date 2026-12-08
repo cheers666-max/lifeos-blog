@@ -39,8 +39,9 @@
       {{- end }}
       {{- with .stack }}<p class="project-stack">{{ . }}</p>{{- end }}
       <p class="link-note">{{ .note | markdownify }}</p>
-      {{- if or .demo .posts }}
+      {{- if or .demo .posts .page }}
       <p class="project-links">
+        {{- with .page }}{{ with site.GetPage (printf "/projects/%s" .) }}<a href="{{ .RelPermalink }}">项目说明 →</a>{{ end }}{{ end }}
         {{- with .demo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">在线演示 ↗</a>{{- end }}
         {{- range .posts }}
         {{- with site.GetPage (printf "/posts/%s" .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{- end }}

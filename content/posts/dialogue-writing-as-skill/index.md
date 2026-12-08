@@ -5,7 +5,6 @@ draft: true
 description: "写了十七篇《被讨厌的算法》之后我才发现，每次开写都要把体例重述一遍——三个角色怎么分工、每夜必须有什么、过渡段该写什么。这篇记录我怎么把它反向提炼成一个 skill，以及一个反直觉的发现：约束写作形状要用配方，不能用禁令。"
 summary: "同一个题目、同一个模型，有没有体例的 A/B 对照——缺的从来不是写作质量，是形状"
 tags: ["写作方法", "Claude Code", "skill", "对话体", "AI 协作"]
-categories: ["技术"]
 series: ["工程笔记"]
 ShowToc: true
 TocOpen: true

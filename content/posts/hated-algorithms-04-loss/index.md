@@ -4,7 +4,6 @@ date: 2026-03-31
 description: "模型怎么知道自己「错」了？损失函数是训练的指南针，是梯度下降的起点。三夜对话，从 MSE 讲到交叉熵，用信息论解释为什么 CE + Sigmoid 的梯度永远是 ŷ - y，再到 Label Smoothing、Focal Loss、KL 散度和 Perplexity。"
 summary: "三夜对话：MSE 为什么不适合分类 → 交叉熵是信息论的馈赠 → Label Smoothing / Focal Loss / KL 散度 / PPL"
 tags: ["损失函数", "交叉熵", "信息论", "Focal Loss", "KL 散度", "Perplexity"]
-categories: ["技术"]
 series: ["被讨厌的算法"]
 series_order: 4
 ShowToc: true

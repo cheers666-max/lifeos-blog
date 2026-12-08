@@ -21,7 +21,8 @@
     <div class="bento-cover">{{ partial "post-thumb.html" (dict "page" .cover "size" "640x356") }}</div>
     <p class="tile-label">{{ len .pages }} 篇 · 最近更新 {{ .latest.Date.Format "2006-01-02" }}</p>
     <h2 class="bento-title">{{ .term.LinkTitle }}</h2>
-    <p class="tile-summary">从《{{ .first.Title }}》开始读</p>
+    {{- with .term.Description }}<p class="tile-summary">{{ . }}</p>{{ end }}
+    <p class="tile-start">从《{{ .first.Title }}》开始读 →</p>
   </article>
   {{- end }}
 </section>

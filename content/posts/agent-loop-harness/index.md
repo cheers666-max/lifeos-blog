@@ -4,7 +4,6 @@ date: 2026-07-14
 description: "从零拆解 Claude Code 最核心的 Agent Loop 机制——为什么一个 while True 循环能撑起整个编码代理。用西高地小狗当传菜员的隐喻贯穿全文：大厨(LLM)发号施令，小狗(harness)跑来跑去执行，直到大厨说停。逐行拆解 s01/code.py，四个破坏性问题碰撞边界，最后画出完整 harness 装备升级图。"
 summary: "一只西高地传菜小狗讲透 Agent Loop：while stop_reason == 'tool_use' 循环 → 三条消息一轮回 → 逐行代码拆解 → 四个破坏性边界问题"
 tags: ["Claude Code", "Agent", "Harness", "Agent Loop", "Tool Use", "LLM"]
-categories: ["技术"]
 series: ["Claude Code Harness 内部架构"]
 series_order: 1
 ShowToc: true

@@ -1,10 +1,9 @@
 ---
 title: "用 Obsidian 和 AI 搭建一个自适应学习系统"
 date: 2026-08-24
-description: "用 AI 学习最大的问题不是讲得不够好,而是学完什么都没留下——今天问一个问题,明天开一个新聊天,知识散在对话里。这篇讲我怎么把它改造成一个闭环:AI 当私人教练负责诊断、规划、教学、出题,Obsidian 当长期记忆和复习箱,Markdown 把两者连起来。附完整的四层设计和最小可用目录结构。"
-summary: "AI 当教练、Obsidian 当长期记忆、Markdown 当协议:目标→诊断→规划→教学→小测→沉淀→复习的完整学习闭环"
+description: "用 AI 学习最大的问题不是讲得不够好，而是学完什么都没留下——今天问一个问题，明天开一个新聊天，知识散在对话里。这篇讲我怎么把它改造成一个闭环：AI 当私人教练负责诊断、规划、教学、出题，Obsidian 当长期记忆和复习箱，Markdown 把两者连起来。附完整的四层设计和最小可用目录结构。"
+summary: "AI 当教练、Obsidian 当长期记忆、Markdown 当协议：目标→诊断→规划→教学→小测→沉淀→复习的完整学习闭环"
 tags: ["Obsidian", "AI Agent", "学习方法", "知识管理", "Learning OS"]
-categories: ["技术"]
 series: ["Obsidian Learning OS"]
 series_order: 1
 mermaid: true

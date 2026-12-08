@@ -1,6 +1,6 @@
 # 项目清单：项目页（/projects/）和文章底部的「相关项目」都从这里读
 # name 名字 / repo 仓库地址（私有仓库不写）/ demo 在线地址（可选）
-# stack 技术栈一句话 / note 它解决什么问题（写具体）/ posts 写过它的文章目录名（可选）
+# stack 技术栈一句话 / note 它解决什么问题（写具体）/ posts 写过它的文章目录名（可选）/ page 站内项目说明页（可选）
 # 只放公开的自研仓库。私有仓库只放名字和文章，不写 repo。
 
 - group: 开源项目
@@ -33,6 +33,7 @@
     - name: Obsidian Learning OS
       stack: Obsidian + Markdown + Git + AI Agent
       note: 把一次学习会话拆成目标、诊断、教学、小测、沉淀、复习，过程留在 Vault 里，多台设备之间用 Git 同步。
+      page: learning-os
       posts:
         - obsidian-ai-learning-system
         - obsidian-learning-os-setup

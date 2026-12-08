@@ -1,10 +1,9 @@
 ---
-title: "用一台天平讲透 DPO:从对齐到 Z 抵消"
+title: "用一台天平讲透 DPO：从对齐到 Z 抵消"
 date: 2026-06-23
-description: "自顶向下、手把手讲 DPO:先想清楚为什么要对齐、为什么要奖励、reward hacking 是什么,再一步步推到 Bradley-Terry、RLHF 目标、配分函数 Z 抵消,最后落到能上手算的 log 概率。一条主线串到底,每个公式都带大白话和数字,配手绘小黑图,零基础也能读。"
-summary: "一条主线串起 DPO:对齐→奖励→偏好→拴绳→闭式解→Z 抵消→损失,带大白话和数字"
+description: "自顶向下、手把手讲 DPO：先想清楚为什么要对齐、为什么要奖励、reward hacking 是什么，再一步步推到 Bradley-Terry、RLHF 目标、配分函数 Z 抵消，最后落到能上手算的 log 概率。一条主线串到底，每个公式都带大白话和数字，配手绘小黑图，零基础也能读。"
+summary: "一条主线串起 DPO：对齐→奖励→偏好→拴绳→闭式解→Z 抵消→损失，带大白话和数字"
 tags: ["DPO", "RLHF", "偏好优化", "大模型", "对齐"]
-categories: ["技术"]
 series: ["偏好优化家族"]
 ShowToc: true
 TocOpen: true

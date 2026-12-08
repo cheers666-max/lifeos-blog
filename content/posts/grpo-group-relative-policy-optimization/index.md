@@ -1,10 +1,9 @@
 ---
 title: "扔掉 critic 的 PPO:GRPO 是怎么靠「组内内卷」省一半的"
 date: 2026-06-29
-description: "DPO 绕开了强化学习,GRPO 是另一条路——真跑 RL,但把它做便宜了。它扔掉 PPO 那个跟模型一样大的 critic,改用『同一题采样一组、用组内平均当基准』来算 advantage。带数字、配小黑图,从 PPO 痛点一步步推到 GRPO 目标函数,DeepSeek-R1 就是用它训出推理能力的。"
-summary: "GRPO = 省掉 critic 的 PPO:组内采样、用组平均当基准算 advantage,DeepSeek-R1 同款"
+description: "DPO 绕开了强化学习，GRPO 是另一条路——真跑 RL，但把它做便宜了。它扔掉 PPO 那个跟模型一样大的 critic，改用『同一题采样一组、用组内平均当基准』来算 advantage。带数字、配小黑图，从 PPO 痛点一步步推到 GRPO 目标函数，DeepSeek-R1 就是用它训出推理能力的。"
+summary: "GRPO = 省掉 critic 的 PPO：组内采样、用组平均当基准算 advantage，DeepSeek-R1 同款"
 tags: ["GRPO", "PPO", "强化学习", "RLHF", "大模型", "对齐"]
-categories: ["技术"]
 series: ["偏好优化家族"]
 ShowToc: true
 TocOpen: true

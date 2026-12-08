@@ -4,7 +4,6 @@ date: 2026-03-31
 description: "SGD→Momentum→Adam→AdamW，每一步都在解决同一个问题：怎么在损失曲面上更快、更稳地走到谷底？三夜对话，从 SGD 的鞍点、病态曲率、噪声三大痛点讲起，一路推到今天所有大模型都在用的 AdamW。"
 summary: "三夜对话：SGD 蒙眼下山的三个坑 → Momentum 给小球加惯性 → Adam 的自适应学习率 → AdamW 为什么解耦 Weight Decay"
 tags: ["梯度下降", "优化器", "SGD", "Momentum", "Adam", "AdamW"]
-categories: ["技术"]
 series: ["被讨厌的算法"]
 series_order: 5
 ShowToc: true

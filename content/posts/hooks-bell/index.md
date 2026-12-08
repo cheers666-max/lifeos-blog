@@ -4,7 +4,6 @@ date: 2026-07-15
 description: "s03 的 Permission 是焊死在 agent_loop 里的——加一个新检查就得改循环。s04 用观察者模式做了一个铃铛系统：四个挂钩（UserPromptSubmit/PreToolUse/PostToolUse/Stop），铃铛随意挂卸。s03 的整个安全检查逻辑完整搬进 permission_hook 作为一颗铃铛挂上 PreToolUse——逻辑一行没少，但 agent_loop 不再有任何安全代码。"
 summary: "焊死变挂载：观察者模式 × 责任链模式 → 四个 hook point 挂铃铛 → permission_hook 继承 s03 → Stop 钩子可挽留循环 → agent_loop 彻底对扩展封闭"
 tags: ["Claude Code", "Agent", "Harness", "Hooks", "Observer Pattern", "Chain of Responsibility", "LLM"]
-categories: ["技术"]
 series: ["Claude Code Harness 内部架构"]
 series_order: 3
 ShowToc: true

@@ -1,10 +1,9 @@
 ---
-title: "Learning OS 使用手册:一次完整学习会话的全过程"
+title: "Learning OS 使用手册：一次完整学习会话的全过程"
 date: 2026-09-10
-description: "上一篇拆了框架结构,这一篇只做一件事:跟着走一遍。从坐下来敲第一条命令到最后 git push,四十分钟一轮——开场三条命令、建会话、Probe 先被考再听课、Teach 一次只教一个节点、Quiz 答错不推进、Persist 五处变更一处都不能少。附三个高频场景、三个常见的坑和一页速查。"
-summary: "跟着走一遍完整的四十分钟学习会话:开场→建会话→Probe→Teach→Quiz→Persist→提交,附一页速查"
+description: "上一篇拆了框架结构，这一篇只做一件事：跟着走一遍。从坐下来敲第一条命令到最后 git push，四十分钟一轮——开场三条命令、建会话、Probe 先被考再听课、Teach 一次只教一个节点、Quiz 答错不推进、Persist 五处变更一处都不能少。附三个高频场景、三个常见的坑和一页速查。"
+summary: "跟着走一遍完整的四十分钟学习会话：开场→建会话→Probe→Teach→Quiz→Persist→提交，附一页速查"
 tags: ["Obsidian", "AI Agent", "学习方法", "工作流", "Learning OS"]
-categories: ["技术"]
 series: ["Obsidian Learning OS"]
 series_order: 3
 ShowToc: true

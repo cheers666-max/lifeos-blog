@@ -4,7 +4,6 @@ date: 2026-07-14
 description: "s02 Tool Use 让小狗从只有一个厨房变成了五个房间（bash/read/write/edit/glob），靠一张对照表(TOOL_HANDLERS)查表分发。s03 Permission 给小狗戴上三道锁项圈：黑名单直接毙、规则库条件拦、人工审批最后问。两章合起来就是从'能做'到'能安全地做'的完整升级。"
 summary: "小狗五个房间 + 三道锁项圈：TOOL_HANDLERS 查表分发 → DENY_LIST 黑名单 → PERMISSION_RULES 规则库 → ask_user 人工审批 → 责任链模式"
 tags: ["Claude Code", "Agent", "Harness", "Tool Use", "Permission", "Security", "LLM"]
-categories: ["技术"]
 series: ["Claude Code Harness 内部架构"]
 series_order: 2
 ShowToc: true

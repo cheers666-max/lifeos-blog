@@ -1,10 +1,9 @@
 ---
-title: "Obsidian Learning OS 多设备管理:同步、冲突与新设备接入"
+title: "Obsidian Learning OS 多设备管理：同步、冲突与新设备接入"
 date: 2026-08-29
-description: "多设备最危险的场景不是某台没同步,而是两台都认为自己有『最新版本』。这篇讲我怎么用 GitHub 私有仓库当唯一共享源:哪些文件进 Git 哪些只留本机、每台设备为什么必须有自己的名字、一次学习的标准同步节奏、Git 冲突了怎么手工合并、新设备接入六步验收,以及三种常见故障的预防。"
-summary: "一个私有 Git 远端当唯一共享源:同步边界、并发写入规则、冲突手工合并流程与新设备接入六步"
+description: "多设备最危险的场景不是某台没同步，而是两台都认为自己有『最新版本』。这篇讲我怎么用 GitHub 私有仓库当唯一共享源：哪些文件进 Git 哪些只留本机、每台设备为什么必须有自己的名字、一次学习的标准同步节奏、Git 冲突了怎么手工合并、新设备接入六步验收，以及三种常见故障的预防。"
+summary: "一个私有 Git 远端当唯一共享源：同步边界、并发写入规则、冲突手工合并流程与新设备接入六步"
 tags: ["Obsidian", "Git", "多设备同步", "知识管理", "Learning OS"]
-categories: ["技术"]
 series: ["Obsidian Learning OS"]
 series_order: 5
 mermaid: true

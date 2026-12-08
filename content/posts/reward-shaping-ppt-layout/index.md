@@ -4,7 +4,6 @@ date: 2026-10-24
 description: "一次真实的工业界 RL 落地复盘：4 TSV 通过率已经 100%、数据也洗到头了，但模型生成的 PPT 仍然元素重叠、超出屏幕、字号小到看不清。问题不在模型，在于『什么算好』从来没被写清楚。从 v3 数 issue 个数被模型刷分，到 v4.2 按严重度加权 + INFO 白名单 + issue 分级，三个改动拿到 +6.9pp，数据一行没换、基座一行没换。附每一版 reward 的设计理由和踩过的坑。"
 summary: "工业界 RL 落地复盘：v3 数个数被刷分 → v4.2 按严重度加权，同一批数据 +6.9pp。reward shaping 的杠杆远大于堆数据"
 tags: ["reward shaping", "GRPO", "RL", "后训练", "reward hacking", "大模型", "对齐"]
-categories: ["技术"]
 series: ["偏好优化家族"]
 ShowToc: true
 TocOpen: true

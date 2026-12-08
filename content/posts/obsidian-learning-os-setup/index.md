@@ -1,10 +1,9 @@
 ---
-title: "从 AI 对话到 Obsidian Learning OS:我现在的方案是怎样设置的"
+title: "从 AI 对话到 Obsidian Learning OS：我现在的方案是怎样设置的"
 date: 2026-08-29
-description: "上一篇讲这个想法为什么成立,这篇只回答一个实际问题:这套系统现在到底由什么组成、怎么装起来。四个组件各司其职(Obsidian 界面 / Agent 教学 / Markdown 协议 / Git 同步),Vault 目录怎么把『项目过程』和『共享知识』分开,AGENTS.md 怎么让 Agent 知道下一步做什么,以及从零搭起来的最短路径。"
-summary: "Obsidian + Agent + Markdown + Git 四件套的完整设置:目录结构、AGENTS.md 规则、脚本与模板、新机器最短恢复路径"
+description: "上一篇讲这个想法为什么成立，这篇只回答一个实际问题：这套系统现在到底由什么组成、怎么装起来。四个组件各司其职（Obsidian 界面 / Agent 教学 / Markdown 协议 / Git 同步），Vault 目录怎么把『项目过程』和『共享知识』分开，AGENTS.md 怎么让 Agent 知道下一步做什么，以及从零搭起来的最短路径。"
+summary: "Obsidian + Agent + Markdown + Git 四件套的完整设置：目录结构、AGENTS.md 规则、脚本与模板、新机器最短恢复路径"
 tags: ["Obsidian", "AI Agent", "知识管理", "Markdown", "Git", "Learning OS"]
-categories: ["技术"]
 series: ["Obsidian Learning OS"]
 series_order: 2
 mermaid: true

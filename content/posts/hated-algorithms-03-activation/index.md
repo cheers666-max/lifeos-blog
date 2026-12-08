@@ -4,7 +4,6 @@ date: 2026-04-27
 description: "从 Sigmoid → Tanh → ReLU → GELU → SwiGLU，每一代激活函数都不是换个曲线玩玩，而是在回答同一个问题：深层网络怎样既表达复杂世界，又让梯度活着回来？五夜对话，从「没有非线性，再深也是一条线」讲到现代 LLM 的门控 FFN。"
 summary: "五夜对话：线性网络会坍缩成一层 → Sigmoid/Tanh 饱和杀死梯度 → ReLU 用硬切换来可训练性 → GELU/Swish 转向软门控 → SwiGLU 把激活升级成可学习结构"
 tags: ["激活函数", "ReLU", "GELU", "SwiGLU", "梯度消失", "Transformer"]
-categories: ["技术"]
 series: ["被讨厌的算法"]
 series_order: 3
 ShowToc: true
