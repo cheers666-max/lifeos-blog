@@ -14,31 +14,52 @@
 [data-theme="dark"] .yt-dushu { --yt: #7FB3D9; --yt-soft: rgba(127, 179, 217, 0.10); }
 [data-theme="dark"] .yt-caijing { --yt: #E0B35A; --yt-soft: rgba(224, 179, 90, 0.10); }
 
-/* ── 一问一答 ── */
-.post-content .yt-line {
-  display: grid;
-  grid-template-columns: 3.4em 1fr;
-  gap: 0 0.8em;
-  margin: 1.2em 0;
-}
+/* ── 一问一答 ──
+   问：一张浅底卡片，像小节里的「提问」，一眼能扫到。
+   答：就是正文，铺满整栏；只有紧跟在问或旁白后面的第一段答才露出「导师」标签，
+       被「算给你看」、图隔开的后续答不再重复标签。 */
+.post-content .yt-line { margin: 1.2em 0; }
 .post-content .yt-who {
+  display: inline-block;
   font-family: var(--font-hand);
   font-weight: 700;
-  color: var(--yt);
-  line-height: 1.9;
+  font-size: 0.85em;
+  line-height: 1.4;
   white-space: nowrap;
 }
 .post-content .yt-say > :first-child { margin-top: 0; }
 .post-content .yt-say > :last-child { margin-bottom: 0; }
+
+.post-content .yt-ask {
+  margin: 2em 0 1.1em;
+  padding: 0.85em 1.1em 0.9em;
+  background: var(--yt-soft);
+  border-left: 4px solid var(--yt);
+  border-radius: 0 12px 12px 0;
+}
+.post-content .yt-ask .yt-who {
+  color: var(--yt);
+  margin-bottom: 0.25em;
+}
+.post-content .yt-ask .yt-who::after { content: " 问"; }
 .post-content .yt-ask .yt-say {
   font-family: var(--font-hand);
   font-size: 1.08em;
+  font-weight: 600;
+  line-height: 1.7;
   color: var(--primary);
 }
-.post-content .yt-answer .yt-say {
-  border-left: 2px solid var(--yt-soft);
-  padding-left: 0.9em;
+
+.post-content .yt-answer .yt-who {
+  display: none;
+  padding: 0.05em 0.65em;
+  margin-bottom: 0.5em;
+  border-radius: 999px;
+  background: var(--yt);
+  color: var(--theme);
 }
+.post-content .yt-ask + .yt-answer .yt-who,
+.post-content .yt-stage + .yt-answer .yt-who { display: inline-block; }
 
 /* ── 算给你看 ── */
 .post-content .yt-calc {
@@ -84,9 +105,7 @@
 }
 
 @media (max-width: 520px) {
-  .post-content .yt-line { grid-template-columns: 1fr; }
-  .post-content .yt-who { line-height: 1.5; }
-  .post-content .yt-answer .yt-say { padding-left: 0.7em; }
+  .post-content .yt-ask { padding: 0.75em 0.9em 0.8em; }
 }
 
 /* ═══ 夜谈交互组件：旁白、先猜、可调、先画、夜末三问 ═══
