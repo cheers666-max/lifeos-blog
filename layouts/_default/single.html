@@ -79,16 +79,37 @@
     {{- end }}
   </article>
 
-  {{- /* ── 右侧固定目录 ── */ -}}
+  {{- /* ── 宽屏目录：默认收起，正文居中铺开；点右侧「目录」按钮滑出 ── */ -}}
   {{- if $hasToc }}
-  <aside class="toc-sidebar">
+  <button class="toc-toggle" type="button" aria-controls="toc-sidebar" aria-expanded="false">{{- i18n "toc" | default "目录" }}</button>
+  <aside class="toc-sidebar" id="toc-sidebar">
     <div class="toc-sidebar-inner">
       <nav class="toc-nav" aria-label="{{ i18n "toc" | default "目录" }}">
-        <div class="toc-title">{{- i18n "toc" | default "目录" }}</div>
+        <div class="toc-title">{{- i18n "toc" | default "目录" }}<button class="toc-close" type="button" aria-label="收起目录">×</button></div>
         {{- .TableOfContents }}
       </nav>
     </div>
   </aside>
+  <script>
+  (function () {
+    var root = document.querySelector('.article-with-toc');
+    var btn = root.querySelector('.toc-toggle');
+    var key = 'toc-open';
+    function set(open) {
+      root.classList.toggle('toc-open', open);
+      btn.setAttribute('aria-expanded', open);
+      try { localStorage.setItem(key, open ? '1' : '0'); } catch (e) {}
+    }
+    try { if (localStorage.getItem(key) === '1') set(true); } catch (e) {}
+    btn.addEventListener('click', function () { set(!root.classList.contains('toc-open')); });
+    root.querySelector('.toc-close').addEventListener('click', function () { set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    /* 面板盖住正文时（屏幕不够宽），点完目录项自动收起 */
+    root.querySelector('.toc-sidebar').addEventListener('click', function (e) {
+      if (e.target.closest('a') && window.innerWidth < 1400) set(false);
+    });
+  })();
+  </script>
   {{- end }}
 </div>
 
